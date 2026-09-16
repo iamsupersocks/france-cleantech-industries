@@ -1,0 +1,72 @@
+---
+import Base from "../layouts/Base.astro";
+import { siteConfig } from "../lib/site";
+import "../styles/legal-page.css";
+---
+
+<Base
+  title="Mentions légales"
+  description="Mentions légales et règles d’utilisation du site France Cleantech Industries."
+  path="/mentions-legales/"
+  alternatePath="/en/legal-notice/"
+>
+  <section class="legal-page" aria-labelledby="legal-title">
+    <div class="shell legal-page__layout">
+      <header class="legal-page__intro">
+        <p class="legal-page__eyebrow">Éditeur · hébergement · usage</p>
+        <h1 id="legal-title">Mentions légales</h1>
+        <p class="legal-page__lead">Informations sur l’association éditrice du site et règles essentielles d’utilisation de ses contenus.</p>
+        <p class="legal-page__updated">Dernière mise à jour : 31 août 2026</p>
+      </header>
+
+      <div class="legal-page__content">
+        <section class="legal-section">
+          <h2>Éditeur du site</h2>
+          <dl class="legal-facts">
+            <div><dt>Dénomination</dt><dd>France Cleantech Industries (FCI)</dd></div>
+            <div><dt>Forme</dt><dd>Association déclarée régie par la loi du 1er juillet 1901</dd></div>
+            <div><dt>Siège social</dt><dd>68 boulevard du Général Koenig, 92200 Neuilly-sur-Seine, France</dd></div>
+            <div><dt>RNA</dt><dd>W922020174</dd></div>
+            <div><dt>SIREN</dt><dd>923 451 595</dd></div>
+            <div><dt>Création</dt><dd>5 avril 2023</dd></div>
+            <div><dt>Président</dt><dd>Frédéric Thévenod</dd></div>
+            <div><dt>Contact</dt><dd><a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a></dd></div>
+          </dl>
+          <p>Le directeur de la publication est le président de l’association, Frédéric Thévenod.</p>
+        </section>
+
+        <section class="legal-section">
+          <h2>Hébergement</h2>
+          <p>Le site est hébergé par <strong>Hostinger International Ltd.</strong>, 61 Lordou Vironos Street, 6023 Larnaca, Chypre. Site : <a href="https://www.hostinger.fr/" rel="noreferrer">hostinger.fr</a>.</p>
+        </section>
+
+        <section class="legal-section">
+          <h2>Propriété intellectuelle</h2>
+          <p>La structure du site, les textes, visuels, marques, logos, documents et autres contenus sont protégés par les droits de propriété intellectuelle de FCI, de ses membres ou de leurs auteurs respectifs. Leur mise en ligne n’emporte aucune cession de droits.</p>
+          <p>Toute reproduction, représentation, adaptation ou diffusion substantielle nécessite l’autorisation préalable du titulaire des droits, sauf exception prévue par la loi. Les courtes citations doivent mentionner clairement la source et comporter un lien vers la page concernée.</p>
+        </section>
+
+        <section class="legal-section">
+          <h2>Règles d’utilisation</h2>
+          <ul>
+            <li>Utiliser le site de manière licite, loyale et sans porter atteinte à sa sécurité ou à sa disponibilité.</li>
+            <li>Ne pas tenter d’accéder à des espaces, données ou fonctions non publics.</li>
+            <li>Ne pas réutiliser les coordonnées publiées à des fins de prospection automatisée ou abusive.</li>
+            <li>Ne pas présenter un contenu de FCI hors contexte ni laisser croire à un partenariat ou à une approbation inexistante.</li>
+          </ul>
+        </section>
+
+        <section class="legal-section">
+          <h2>Responsabilité et liens externes</h2>
+          <p>FCI s’efforce de publier des informations exactes et à jour, sans pouvoir garantir leur exhaustivité permanente. Les contenus du site ont une vocation informative et ne constituent pas un conseil juridique, financier ou technique personnalisé.</p>
+          <p>Les liens externes sont proposés à titre utile. FCI ne contrôle pas les contenus, la disponibilité ni les pratiques de confidentialité des sites tiers.</p>
+        </section>
+
+        <section class="legal-section">
+          <h2>Données personnelles</h2>
+          <p>Les modalités de traitement des données et l’exercice de vos droits sont détaillés dans la <a href="/confidentialite/">politique de confidentialité</a>.</p>
+        </section>
+      </div>
+    </div>
+  </section>
+</Base>

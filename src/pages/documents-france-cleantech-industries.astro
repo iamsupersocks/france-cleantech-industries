@@ -1,0 +1,44 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../layouts/Base.astro";
+import DocumentLibrary from "../components/DocumentLibrary.astro";
+import { localizePath, type Locale } from "../lib/i18n";
+
+interface Props {
+  locale?: Locale;
+}
+
+const locale: Locale = Astro.props.locale ?? "fr";
+const documents = (await getCollection(locale === "fr" ? "documents" : "documentsEn")).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const title = locale === "fr" ? "Nos Documents" : "Our Documents";
+const description = locale === "fr"
+  ? "Études, communiqués et contributions publiques de France Cleantech Industries."
+  : "Studies, press releases and public-policy contributions from France Cleantech Industries.";
+const kicker = locale === "fr" ? "Ressources FCI" : "FCI resources";
+const lead = locale === "fr"
+  ? "Retrouvez les études, communiqués et contributions qui documentent les enjeux des cleantechs industrielles françaises."
+  : "Explore the studies, press releases and policy contributions documenting the challenges facing French industrial cleantech.";
+---
+
+<Base
+  title={title}
+  description={description}
+  path={localizePath("/documents-france-cleantech-industries/", locale)}
+  locale={locale}
+>
+  <div class="document-index-page">
+    <header class="document-index-hero">
+      <div class="shell document-index-hero__inner">
+        <p>{kicker}</p>
+        <h1>{title}</h1>
+        <p>{lead}</p>
+        {locale === "en" ? <small>The catalogue is translated into English. Original FCI PDF publications currently remain available in French.</small> : null}
+      </div>
+    </header>
+    <div class="shell document-index-body">
+      <DocumentLibrary documents={documents} locale={locale} />
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,560 @@
+---
+import { getCollection, getEntry } from "astro:content";
+import Base from "../layouts/Base.astro";
+import { localImage } from "../lib/assets";
+import { withBase } from "../lib/paths";
+import { youtubeTalk } from "../lib/site";
+import { localizePath, type Locale } from "../lib/i18n";
+import "../styles/home-page.css";
+
+interface Props {
+  locale?: Locale;
+}
+
+const locale: Locale = Astro.props.locale ?? "fr";
+const page = await getEntry("pages", "accueil");
+if (!page) {
+  throw new Error("Missing accueil content");
+}
+const members = (await getCollection("members"))
+  .filter((member) => member.data.listed)
+  .sort((a, b) => a.data.order - b.data.order);
+
+const heroPhoto = localImage("/images/hero-industrie.jpg");
+const image2 = localImage("/images/historical/image2.jpg", "/images/industrie-echangeur.jpg");
+const image1 = localImage("/images/historical/image1.jpg", "/images/industrie-tuyauterie.jpg");
+const design49 = localImage("/images/historical/design-49.png");
+const design50 = localImage("/images/historical/design-50.png");
+const design54 = localImage("/images/historical/design-54.png");
+const pixabay = localImage(
+  "/images/historical/pexels-pixabay.jpg",
+  "/images/industrie-echangeur.jpg",
+);
+const studyVisual = localImage("/images/etude-cover.png", "/images/etude/design-8.png");
+const etudeBd = localImage("/images/etude-bd.png");
+const memberCount = members.length;
+const featuredMembers = members.slice(0, 10);
+
+const homeCopy = {
+  fr: {
+    title: page.data.title,
+    description: page.data.description,
+    eyebrow: "Association française · Depuis 2023",
+    tagline: "Innover. Transformer. Construire l’énergie de demain.",
+    intro: "FCI réunit des PME industrielles françaises qui transforment la transition énergétique en solutions concrètes. Ensemble, elles défendent une industrie souveraine, décarbonée et capable d’exporter son savoir-faire.",
+    discover: "Découvrir le collectif",
+    story: "Comprendre notre histoire",
+    heroAlt: "Soudeur au travail, symbole de l’industrie française",
+    heroCaption: "Industrie française · transition énergétique",
+    videoLabel: "Voir l’entretien avec Gilles David sur YouTube",
+    metric: "PME industrielles engagées",
+    metricLabel: `${memberCount} entreprises membres`,
+    proofLabel: "Repères sur FCI",
+    proof: [`${memberCount} entreprises membres`, "Association loi 1901 · mars 2023", "Action en France et en Europe"],
+    lineKicker: "Notre ligne",
+    lineTitle: "Défendre les industriels qui rendent la transition possible.",
+    lineText: "FCI défend les intérêts communs des PME industrielles françaises : accès aux marchés, temps long de l’innovation, besoins en capitaux, financement et reconnaissance de leurs savoir-faire.",
+    topicLabel: "Technologies représentées",
+    topics: ["Chaleur fatale", "Stockage", "Hydrogène", "Air & eau"],
+    commitment: "Comprendre notre engagement",
+    primaryImageAlt: "Installation industrielle de valorisation énergétique",
+    secondaryImageAlt: "Équipement industriel développé en France",
+    foundingKicker: "Principe fondateur",
+    foundingTitle: "Neutralité technologique",
+    foundingText: "Il n’existe pas de solution unique pour décarboner l’économie. FCI rassemble les technologies qui produisent déjà des résultats dans l’industrie.",
+    technologies: "Voir les technologies",
+    actionKicker: "Notre action",
+    actionTitle: "Trois missions. Une même ambition industrielle.",
+    actionText: "FCI représente ses membres, accélère l’innovation et construit les alliances nécessaires pour faire émerger une industrie française durable, compétitive et souveraine.",
+    missionsLabel: "Missions",
+    missions: [
+      { id: "interets", title: "Défendre les intérêts", text: "FCI représente et défend les intérêts de ses membres auprès des pouvoirs publics et des régulateurs, en France comme en Europe, afin de faire évoluer les politiques en faveur d’une industrie plus durable." },
+      { id: "innovation", title: "Développer l’innovation", text: "FCI stimule l’innovation industrielle française et accélère les technologies qui rendent la transition énergétique concrète, durable et économiquement efficace." },
+      { id: "reseau", title: "Étendre le réseau", text: "FCI noue des partenariats stratégiques avec les associations, fédérations et acteurs de la transition énergétique afin de renforcer les initiatives écologiques et les synergies de la filière." },
+    ],
+    watch: "Veille, concertation et partage d’informations sur les évolutions réglementaires, techniques et économiques de la filière.",
+    releases: "Découvrir nos communiqués",
+    ecosystem: "L’écosystème FCI",
+    ecosystemTitle: `${memberCount} entreprises. Des technologies qui passent à l’échelle.`,
+    ecosystemText: "Des PME industrielles innovantes réunies pour transformer la chaleur, l’énergie, l’air, l’eau et les ressources en solutions concrètes.",
+    membersLabel: "Sélection de membres FCI",
+    ecosystemFooter: "Un aperçu des technologies, des marchés et des défis industriels portés par le collectif.",
+    allMembers: `Voir les ${memberCount} membres`,
+    resourcesKicker: "Études & ressources",
+    resourcesTitle: "Comprendre les freins. Documenter les solutions.",
+    studyMeta: "Étude FCI",
+    pages: "60 pages",
+    studyTitle: "Le financement des Cleantechs industrielles françaises",
+    studyText: "Cycles longs, investissements lourds, passage du prototype à l’industrialisation : notre étude analyse les obstacles et propose des pistes d’action concrètes.",
+    readStudy: "Lire l’étude",
+    studyAlt: "Couverture de l’étude FCI sur le financement des cleantechs",
+    comicMeta: "BD pédagogique",
+    comicTitle: "Comprendre ce qui bloque le passage à l’échelle",
+    comicText: "Une lecture illustrée des obstacles rencontrés par les entreprises industrielles innovantes.",
+    readComic: "Lire la BD FCI",
+    comicAlt: "Extrait de la bande dessinée FCI consacrée au financement des cleantechs",
+    publicMeta: "Positions publiques",
+    publicTitle: "Nos propositions pour la SFEC et la PPE",
+    publicText: "Les mesures défendues par FCI pour accélérer le déploiement des technologies bas carbone.",
+    viewDocuments: "Voir les documents",
+    industryAlt: "Site industriel français",
+    joinKicker: "Rejoindre FCI",
+    joinTitle: "Faisons avancer l’industrie ensemble.",
+    joinText: "France Cleantech Industries réunit les entreprises et partenaires qui font progresser les technologies propres dans l’industrie française.",
+    joinMember: "Devenir membre",
+    joinMemberText: "Pour les PME et ETI industrielles françaises qui développent une technologie innovante.",
+    joinPartner: "Devenir partenaire",
+    joinPartnerText: "Pour les entreprises, associations et institutions qui souhaitent collaborer avec FCI.",
+    joinPanelLabel: "Adhésion / partenariat",
+    joinPanelTitle: "Vous souhaitez rejoindre FCI ?",
+    joinPanelText: "Présentez votre entreprise, votre technologie ou votre proposition de partenariat à l’équipe FCI.",
+    joinBenefits: [
+      "Présentez votre activité, votre technologie et vos marchés",
+      "Précisez si vous souhaitez devenir membre ou proposer un partenariat",
+      "Votre demande sera transmise directement aux responsables de FCI",
+    ],
+    joinCta: "Présenter ma demande",
+    joinCtaNote: "Le formulaire permet de détailler votre projet et d’écrire directement à l’équipe FCI.",
+  },
+  en: {
+    title: "France Cleantech Industries",
+    description: "France Cleantech Industries brings together French industrial SMEs developing concrete technologies for the energy transition.",
+    eyebrow: "French industry association · Since 2023",
+    tagline: "Innovate. Transform. Build tomorrow’s energy.",
+    intro: "FCI brings together French industrial SMEs turning the energy transition into practical solutions. Together, they champion a sovereign, low-carbon industry capable of exporting its expertise.",
+    discover: "Meet the collective",
+    story: "Discover our story",
+    heroAlt: "Welder at work, representing French industry",
+    heroCaption: "French industry · energy transition",
+    videoLabel: "Watch the interview with Gilles David on YouTube",
+    metric: "committed industrial SMEs",
+    metricLabel: `${memberCount} member companies`,
+    proofLabel: "FCI at a glance",
+    proof: [`${memberCount} member companies`, "French non-profit association · March 2023", "Active in France and across Europe"],
+    lineKicker: "Our position",
+    lineTitle: "Standing up for the manufacturers making the transition possible.",
+    lineText: "FCI champions the shared interests of French industrial SMEs: market access, long innovation cycles, capital requirements, financing and recognition of their expertise.",
+    topicLabel: "Technologies represented",
+    topics: ["Waste heat", "Energy storage", "Hydrogen", "Air & water"],
+    commitment: "Understand our commitment",
+    primaryImageAlt: "Industrial energy-recovery installation",
+    secondaryImageAlt: "Industrial equipment developed in France",
+    foundingKicker: "Founding principle",
+    foundingTitle: "Technology neutrality",
+    foundingText: "There is no single solution to decarbonise the economy. FCI brings together technologies already delivering results in industry.",
+    technologies: "Explore the technologies",
+    actionKicker: "What we do",
+    actionTitle: "Three missions. One industrial ambition.",
+    actionText: "FCI represents its members, accelerates innovation and builds the alliances needed for a sustainable, competitive and sovereign French industry.",
+    missionsLabel: "Missions",
+    missions: [
+      { id: "interets", title: "Champion our members", text: "FCI represents and defends its members’ interests with public authorities and regulators in France and Europe, helping shape policies that support a more sustainable industry." },
+      { id: "innovation", title: "Advance innovation", text: "FCI stimulates French industrial innovation and accelerates the technologies that make the energy transition practical, sustainable and economically efficient." },
+      { id: "reseau", title: "Build the network", text: "FCI develops strategic partnerships with associations, federations and energy-transition stakeholders to strengthen environmental initiatives and cooperation across the sector." },
+    ],
+    watch: "Monitoring, consultation and shared insight into the sector’s regulatory, technical and economic developments.",
+    releases: "Read our publications",
+    ecosystem: "The FCI ecosystem",
+    ecosystemTitle: `${memberCount} companies. Technologies ready to scale.`,
+    ecosystemText: "Innovative industrial SMEs turning heat, energy, air, water and resources into practical solutions.",
+    membersLabel: "Selected FCI members",
+    ecosystemFooter: "A snapshot of the technologies, markets and industrial challenges represented by our collective.",
+    allMembers: `View all ${memberCount} members`,
+    resourcesKicker: "Studies & resources",
+    resourcesTitle: "Understand the barriers. Document the solutions.",
+    studyMeta: "FCI study",
+    pages: "60 pages",
+    studyTitle: "Financing French Industrial Cleantech",
+    studyText: "Long development cycles, capital-intensive projects and the leap from prototype to industrial scale: our study examines the barriers and proposes practical action.",
+    readStudy: "Read the study",
+    studyAlt: "Cover of the FCI study on industrial cleantech financing",
+    comicMeta: "Illustrated guide",
+    comicTitle: "Why industrial cleantech struggles to scale",
+    comicText: "An illustrated explanation of the barriers faced by innovative industrial companies.",
+    readComic: "Read the FCI comic",
+    comicAlt: "Excerpt from the FCI illustrated guide to cleantech financing",
+    publicMeta: "Public positions",
+    publicTitle: "Our proposals for France’s energy and climate strategy",
+    publicText: "FCI’s proposals to accelerate the deployment of low-carbon technologies.",
+    viewDocuments: "View the documents",
+    industryAlt: "French industrial site",
+    joinKicker: "Join FCI",
+    joinTitle: "Let’s move industry forward together.",
+    joinText: "France Cleantech Industries brings together companies and partners advancing clean technologies across French industry.",
+    joinMember: "Become a member",
+    joinMemberText: "For French industrial SMEs and mid-sized companies developing innovative technology.",
+    joinPartner: "Become a partner",
+    joinPartnerText: "For companies, associations and institutions interested in working with FCI.",
+    joinPanelLabel: "Membership / partnership",
+    joinPanelTitle: "Would you like to join FCI?",
+    joinPanelText: "Introduce your company, technology or partnership proposal to the FCI team.",
+    joinBenefits: [
+      "Tell us about your business, technology and markets",
+      "Indicate whether you want to become a member or propose a partnership",
+      "Your request will be sent directly to the FCI team",
+    ],
+    joinCta: "Submit my request",
+    joinCtaNote: "Use the form to describe your project and write directly to the FCI team.",
+  },
+} as const;
+const t = homeCopy[locale];
+const missions = t.missions;
+const missionVisuals = [design50, design49, design54];
+---
+
+<Base
+  title={t.title}
+  description={t.description}
+  path={localizePath("/", locale)}
+  locale={locale}
+  home
+>
+  <section class="home-editorial-hero" aria-labelledby="home-title">
+    <div class="shell home-editorial-hero__grid">
+      <div class="home-editorial-hero__copy">
+        <p class="home-eyebrow">{t.eyebrow}</p>
+        <h1 id="home-title">
+          <span>France</span><span>Cleantech</span><span>Industries</span>
+        </h1>
+        <p class="home-editorial-hero__tagline">
+          {t.tagline}
+        </p>
+        <p class="home-editorial-hero__intro">
+          {t.intro}
+        </p>
+        <div class="home-editorial-hero__actions">
+          <a class="button" href={withBase(localizePath("/membres/", locale))}>{t.discover}</a>
+          <a class="home-text-link" href={withBase(localizePath("/notre-histoire/", locale))}>
+            {t.story} <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+      <div class="home-editorial-hero__visual">
+        <figure class="home-editorial-hero__photo">
+          <img
+            src={withBase(heroPhoto)}
+            alt={t.heroAlt}
+            width="641"
+            height="850"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+          />
+          <figcaption>{t.heroCaption}</figcaption>
+        </figure>
+        <a
+          class="home-editorial-hero__play"
+          href={youtubeTalk}
+          aria-label={t.videoLabel}
+          rel="noreferrer"
+          target="_blank"
+        >
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M18 13.5 35 24 18 34.5Z" fill="currentColor" />
+          </svg>
+        </a>
+        <div class="home-editorial-hero__metric" role="note" aria-label={t.metricLabel}>
+          <strong>{memberCount}</strong>
+          <span>{t.metric}</span>
+        </div>
+      </div>
+    </div>
+    <div class="shell home-editorial-hero__proof" aria-label={t.proofLabel}>
+      {t.proof.map((item, index) => <p><span>0{index + 1}</span><strong>{item}</strong></p>)}
+    </div>
+  </section>
+
+  <section class="home-positioning" aria-labelledby="positioning-title">
+    <div class="shell home-positioning__grid">
+      <div class="home-positioning__copy" data-home-reveal>
+        <p class="home-eyebrow">{t.lineKicker}</p>
+        <h2 id="positioning-title">{t.lineTitle}</h2>
+        <p>{t.lineText}</p>
+        <ul class="home-positioning__topics" aria-label={t.topicLabel}>
+          {t.topics.map((topic) => <li>{topic}</li>)}
+        </ul>
+        <a class="home-text-link" href={withBase(localizePath("/notre-histoire/", locale))}>
+          {t.commitment} <span aria-hidden="true">→</span>
+        </a>
+      </div>
+      <div class="home-positioning__media" data-home-reveal>
+        <figure class="home-positioning__image home-positioning__image--primary">
+          <img src={withBase(image2)} alt={t.primaryImageAlt} width="464" height="309" loading="lazy" decoding="async" />
+        </figure>
+        <figure class="home-positioning__image home-positioning__image--secondary">
+          <img src={withBase(image1)} alt={t.secondaryImageAlt} width="400" height="300" loading="lazy" decoding="async" />
+        </figure>
+        <article class="home-positioning__note">
+          <p class="home-eyebrow">{t.foundingKicker}</p>
+          <h3>{t.foundingTitle}</h3>
+          <p>{t.foundingText}</p>
+          <a class="button button-blue" href={withBase(localizePath("/membres/", locale))}>{t.technologies}</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-missions-editorial" aria-labelledby="missions-title">
+    <div class="shell">
+      <div class="home-section-heading home-section-heading--light" data-home-reveal>
+        <p class="home-eyebrow">{t.actionKicker}</p>
+        <h2 id="missions-title">{t.actionTitle}</h2>
+        <p>{t.actionText}</p>
+      </div>
+      <div class="home-missions-editorial__layout" data-home-reveal>
+        <div class="home-missions-editorial__tabs" role="tablist" aria-label={t.missionsLabel}>
+          {
+            missions.map((mission, index) => (
+              <button
+                type="button"
+                role="tab"
+                id={`tab-${mission.id}`}
+                aria-controls={`panel-${mission.id}`}
+                aria-selected={index === 0 ? "true" : "false"}
+                tabindex={index === 0 ? "0" : "-1"}
+                data-mission={mission.id}
+              >
+                <span class="home-missions-editorial__tab-index">0{index + 1}</span>
+                {missionVisuals[index] ? (
+                  <img src={withBase(String(missionVisuals[index]))} alt="" width="72" height="72" loading="lazy" decoding="async" />
+                ) : null}
+                <span>{mission.title}</span>
+              </button>
+            ))
+          }
+        </div>
+        <div class="home-missions-editorial__panels">
+          {
+            missions.map((mission, index) => (
+              <article
+                class="home-mission-panel"
+                id={`panel-${mission.id}`}
+                role="tabpanel"
+                aria-labelledby={`tab-${mission.id}`}
+                tabindex="0"
+                hidden={index !== 0}
+              >
+                <p class="home-mission-panel__index">0{index + 1}</p>
+                <h3>{mission.title}</h3>
+                <p>{mission.text}</p>
+              </article>
+            ))
+          }
+          <p class="home-missions-editorial__network">
+            CSF Nouveaux Systèmes Énergétiques · Alliance ALLICE · PEXE ·
+            GIMELEC · France Hydrogène · Pôles de compétitivité
+          </p>
+        </div>
+      </div>
+      <div class="home-missions-editorial__footer" data-home-reveal>
+        <p>{t.watch}</p>
+        <a class="button" href={withBase(localizePath("/documents-france-cleantech-industries/", locale))}>{t.releases}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-ecosystem" aria-labelledby="members-title">
+    <div class="shell">
+      <div class="home-section-heading" data-home-reveal>
+        <p class="home-eyebrow">{t.ecosystem}</p>
+        <h2 id="members-title">{t.ecosystemTitle}</h2>
+        <p>{t.ecosystemText}</p>
+      </div>
+      <ul class="home-ecosystem__grid" aria-label={t.membersLabel} data-home-reveal>
+        {
+          featuredMembers.map((member) => (
+            <li>
+              <a
+                class="home-ecosystem__member"
+                href={withBase(locale === "fr" ? `/${member.id}/` : `/en/${member.id}/`)}
+                style={`--member-logo-scale: ${Math.min(member.data.logoScale ?? 1, 2.2)}`}
+              >
+                <span class="home-ecosystem__logo" aria-hidden="true">
+                  {member.data.logo ? (
+                    <img
+                      src={withBase(member.data.logo)}
+                      alt=""
+                      width="180"
+                      height="72"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  ) : (
+                    <strong>{member.data.name.slice(0, 2)}</strong>
+                  )}
+                </span>
+                <span class="home-ecosystem__name">{member.data.name}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="home-ecosystem__footer">
+        <p>{t.ecosystemFooter}</p>
+        <a class="home-text-link" href={withBase(localizePath("/membres/", locale))}>{t.allMembers} <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-insights" aria-labelledby="insights-title">
+    <div class="shell">
+      <div class="home-section-heading" data-home-reveal>
+        <p class="home-eyebrow">{t.resourcesKicker}</p>
+        <h2 id="insights-title">{t.resourcesTitle}</h2>
+      </div>
+      <div class="home-resources" data-home-reveal>
+        <article class="home-resource home-resource--featured">
+          <div class="home-resource__copy">
+            <p class="home-resource__meta"><span>01</span><strong>{t.studyMeta}</strong><small>{t.pages}</small></p>
+            <h3>{t.studyTitle}</h3>
+            <p>{t.studyText}</p>
+            <a class="home-resource__link home-resource__link--light" href={withBase(localizePath("/finance-cleantechs-industrielles-francaises/", locale))}>
+              {t.readStudy} <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <figure class="home-resource__media home-resource__media--study">
+            <img src={withBase(studyVisual)} alt={t.studyAlt} width="600" height="600" loading="lazy" decoding="async" />
+          </figure>
+        </article>
+
+        <div class="home-resources__secondary">
+          <article class="home-resource home-resource--compact">
+            <figure class="home-resource__media home-resource__media--bd">
+              <img src={withBase(etudeBd)} alt={t.comicAlt} width="1200" height="800" loading="lazy" decoding="async" />
+            </figure>
+            <div class="home-resource__copy">
+              <p class="home-resource__meta"><span>02</span><strong>{t.comicMeta}</strong></p>
+              <h3>{t.comicTitle}</h3>
+              <p>{t.comicText}</p>
+              <a class="home-resource__link" href="https://www.wattselse.com/tomes/qu-est-ce-qui-bloque-le-developpement-des-cleantec" rel="noreferrer">
+                {t.readComic} <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="home-resource home-resource--compact">
+            <figure class="home-resource__media home-resource__media--documents">
+              <img src={withBase(pixabay)} alt={t.industryAlt} width="768" height="512" loading="lazy" decoding="async" />
+            </figure>
+            <div class="home-resource__copy">
+              <p class="home-resource__meta"><span>03</span><strong>{t.publicMeta}</strong></p>
+              <h3>{t.publicTitle}</h3>
+              <p>{t.publicText}</p>
+              <a class="home-resource__link" href={withBase(localizePath("/documents-france-cleantech-industries/", locale))}>
+                {t.viewDocuments} <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-join-editorial" aria-labelledby="join-title">
+    <div class="shell home-join-editorial__grid" data-home-reveal>
+      <div class="home-join-editorial__intro">
+        <p class="home-eyebrow">{t.joinKicker}</p>
+        <h2 id="join-title">{t.joinTitle}</h2>
+        <p>{t.joinText}</p>
+        <div class="home-join-editorial__paths" aria-hidden="true">
+          <article>
+            <span>01</span>
+            <h3>{t.joinMember}</h3>
+            <p>{t.joinMemberText}</p>
+          </article>
+          <article>
+            <span>02</span>
+            <h3>{t.joinPartner}</h3>
+            <p>{t.joinPartnerText}</p>
+          </article>
+        </div>
+      </div>
+      <div class="home-join-editorial__network-panel">
+        <p class="home-join-editorial__network-label">{t.joinPanelLabel}</p>
+        <h3>{t.joinPanelTitle}</h3>
+        <p>{t.joinPanelText}</p>
+        <ul>
+          {t.joinBenefits.map((benefit) => <li>{benefit}</li>)}
+        </ul>
+        <a class="home-join-editorial__network-cta" href={localizePath("/contact/", locale)}>
+          {t.joinCta}<span aria-hidden="true">→</span>
+        </a>
+        <p class="home-join-editorial__network-note">
+          {t.joinCtaNote}
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const tabs = document.querySelectorAll<HTMLButtonElement>("[data-mission]");
+  const panels = document.querySelectorAll<HTMLElement>("[id^='panel-']");
+  const tablist = document.querySelector<HTMLElement>("[role='tablist']");
+  const verticalTabs = window.matchMedia("(min-width: 980px)");
+  const syncTabOrientation = () => {
+    tablist?.setAttribute(
+      "aria-orientation",
+      verticalTabs.matches ? "vertical" : "horizontal",
+    );
+  };
+  syncTabOrientation();
+  verticalTabs.addEventListener("change", syncTabOrientation);
+  window.addEventListener(
+    "pagehide",
+    () => verticalTabs.removeEventListener("change", syncTabOrientation),
+    { once: true },
+  );
+  const activateMission = (tab: HTMLButtonElement) => {
+    const id = tab.dataset.mission;
+    tabs.forEach((item) => {
+      const active = item === tab;
+      item.setAttribute("aria-selected", String(active));
+      item.tabIndex = active ? 0 : -1;
+    });
+    panels.forEach((panel) => {
+      panel.hidden = panel.id !== `panel-${id}`;
+    });
+  };
+
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => activateMission(tab));
+    tab.addEventListener("keydown", (event) => {
+      const current = Array.from(tabs).indexOf(tab);
+      let target = current;
+      if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+        target = (current + 1) % tabs.length;
+      } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+        target = (current - 1 + tabs.length) % tabs.length;
+      }
+      else if (event.key === "Home") target = 0;
+      else if (event.key === "End") target = tabs.length - 1;
+      else return;
+      event.preventDefault();
+      const next = tabs[target];
+      if (next) {
+        activateMission(next);
+        next.focus();
+      }
+    });
+  });
+
+  const reveals = document.querySelectorAll<HTMLElement>("[data-home-reveal]");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  if (reveals.length && "IntersectionObserver" in window && !reduceMotion.matches) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-home-visible");
+          observer.unobserve(entry.target);
+        });
+      },
+      { rootMargin: "12% 0px 12%", threshold: 0 },
+    );
+    reveals.forEach((element) => observer.observe(element));
+    window.addEventListener("pagehide", () => observer.disconnect(), { once: true });
+  }
+
+</script>

@@ -1,0 +1,43 @@
+---
+import { withBase } from "../lib/paths";
+
+interface Props {
+  kicker: string;
+  title: string;
+  image?: string;
+  imageAlt?: string;
+  headingId?: string;
+}
+
+const {
+  kicker,
+  title,
+  image = "/images/industrie-tuyauterie.jpg",
+  imageAlt = "",
+  headingId = "page-title",
+} = Astro.props;
+---
+
+<section class="internal-hero" aria-labelledby={headingId}>
+  <div class="shell internal-hero-grid">
+    <div class="internal-hero-copy">
+      <p class="hero-kicker">{kicker}</p>
+      <h1 id={headingId}>{title}</h1>
+      <div class="internal-hero-lede">
+        <slot />
+      </div>
+    </div>
+    <div class="internal-hero-visual">
+      <slot name="visual">
+        <figure class="internal-hero-photo">
+          <img
+            src={withBase(image)}
+            alt={imageAlt}
+            width="1024"
+            height="768"
+          />
+        </figure>
+      </slot>
+    </div>
+  </div>
+</section>

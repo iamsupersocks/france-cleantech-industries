@@ -1,0 +1,380 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../layouts/Base.astro";
+import { withBase } from "../lib/paths";
+import {
+  localizePath,
+  memberFiltersByLocale,
+  type Locale,
+} from "../lib/i18n";
+import "../styles/members-page.css";
+
+interface Props {
+  locale?: Locale;
+}
+
+const locale: Locale = Astro.props.locale ?? "fr";
+const memberCollection = locale === "fr" ? "members" : "membersEn";
+const members = (await getCollection(memberCollection))
+  .filter((member) => member.data.listed)
+  .sort((a, b) => a.data.order - b.data.order);
+const featuredMember = members.find((member) => member.id === "fenixenergy") ?? members[0];
+const memberFilters = memberFiltersByLocale[locale];
+const copy = {
+  fr: {
+    title: "Nos Membres",
+    description: "Découvrez précisément les solutions, technologies et applications des membres de France Cleantech Industries.",
+    kicker: "Le collectif industriel français",
+    companies: "entreprises.",
+    headline: "Des technologies à comprendre.",
+    lead: "France Cleantech Industries réunit des PME qui transforment la chaleur, le froid, l’électricité, les gaz et l’eau en leviers de décarbonation. Cette page explique ce que fait chaque membre, comment sa technologie fonctionne et où elle s’applique.",
+    guide: "Comment lire les vitrines",
+    solution: "La solution",
+    solutionHint: "Le besoin industriel traité",
+    principle: "Le principe",
+    principleHint: "Le fonctionnement de la technologie",
+    applications: "Les applications",
+    applicationsHint: "Les usages et secteurs concernés",
+    newMember: "À la une",
+    discover: "Découvrir sa technologie",
+    directory: "Répertoire",
+    explore: "Explorer les technologies",
+    directoryText: "Recherchez un nom, un procédé ou un usage. Les filtres permettent de comparer les entreprises par grande famille technologique.",
+    search: "Rechercher parmi les membres",
+    placeholder: "Entreprise, technologie, secteur…",
+    clear: "Effacer",
+    filterLabel: "Filtrer les membres par technologie",
+    member: "membre",
+    members: "membres",
+    empty: "Aucune technologie ne correspond à cette recherche.",
+    reset: "Réinitialiser la recherche",
+    new: "Nouveau",
+    logo: "Logo",
+    technologyPrinciple: "Le principe technologique",
+    keyFact: "Repère clé",
+    view: "Voir la technologie",
+  },
+  en: {
+    title: "Our Members",
+    description: "Explore the solutions, technologies and applications developed by France Cleantech Industries members.",
+    kicker: "The French industrial collective",
+    companies: "companies.",
+    headline: "Technologies worth understanding.",
+    lead: "France Cleantech Industries brings together SMEs turning heat, cooling, electricity, gases and water into decarbonisation solutions. This directory explains what each member does, how its technology works and where it can be applied.",
+    guide: "How to read each showcase",
+    solution: "The solution",
+    solutionHint: "The industrial need addressed",
+    principle: "The principle",
+    principleHint: "How the technology works",
+    applications: "Applications",
+    applicationsHint: "Use cases and target sectors",
+    newMember: "Featured",
+    discover: "Explore the technology",
+    directory: "Directory",
+    explore: "Explore the technologies",
+    directoryText: "Search by company, process or use case. Filters let you compare members by broad technology family.",
+    search: "Search our members",
+    placeholder: "Company, technology, sector…",
+    clear: "Clear",
+    filterLabel: "Filter members by technology",
+    member: "member",
+    members: "members",
+    empty: "No technology matches this search.",
+    reset: "Reset search",
+    new: "New",
+    logo: "Logo",
+    technologyPrinciple: "Technology principle",
+    keyFact: "Key fact",
+    view: "View technology",
+  },
+} as const;
+const t = copy[locale];
+---
+
+<Base
+  title={t.title}
+  description={t.description}
+  path={localizePath("/membres/", locale)}
+  locale={locale}
+>
+  <div class="members-page">
+    <header class="members-hero">
+      <div class="shell members-hero__grid">
+        <div class="members-hero__copy">
+          <p class="members-kicker">{t.kicker}</p>
+          <h1>
+            {members.length} {t.companies}<br />
+            <span>{t.headline}</span>
+          </h1>
+          <p class="members-hero__lead">{t.lead}</p>
+        </div>
+
+        <aside class="members-reading" aria-labelledby="reading-title">
+          <p id="reading-title" class="members-reading__title">{t.guide}</p>
+          <ol>
+            <li>
+              <span>01</span>
+              <div><strong>{t.solution}</strong><small>{t.solutionHint}</small></div>
+            </li>
+            <li>
+              <span>02</span>
+              <div><strong>{t.principle}</strong><small>{t.principleHint}</small></div>
+            </li>
+            <li>
+              <span>03</span>
+              <div><strong>{t.applications}</strong><small>{t.applicationsHint}</small></div>
+            </li>
+          </ol>
+        </aside>
+      </div>
+
+      {
+        featuredMember ? (
+          <div class="shell members-feature">
+            <div
+              class:list={["members-feature__logo", { "is-dark": featuredMember.data.logoOnDark }]}
+              style={`--member-logo-scale: ${featuredMember.data.logoScale ?? 1}`}
+            >
+              <img
+                src={withBase(featuredMember.data.logo)}
+                alt={`${t.logo} ${featuredMember.data.name}`}
+                width="164"
+                height="84"
+              />
+            </div>
+            <div class="members-feature__copy">
+              <p><span>{t.newMember}</span> {featuredMember.data.joined}</p>
+              <h2>{featuredMember.data.name}</h2>
+              <p>{featuredMember.data.solution}</p>
+            </div>
+            <a href={withBase(locale === "fr" ? `/${featuredMember.id}/` : `/en/${featuredMember.id}/`)}>
+              {t.discover} <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        ) : null
+      }
+    </header>
+
+    <section class="shell members-directory" aria-labelledby="members-directory-title">
+      <header class="members-directory__head">
+        <div>
+          <p class="members-section-number" aria-hidden="true">01 — {t.directory}</p>
+          <h2 id="members-directory-title">{t.explore}</h2>
+        </div>
+        <p>
+          {t.directoryText}
+        </p>
+      </header>
+
+      <div class="members-toolbar" data-member-toolbar>
+        <form class="members-search" data-member-search-form role="search">
+          <label for="member-search">{t.search}</label>
+          <div class="members-search__field">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"></circle>
+              <path d="M16.5 16.5 21 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+            </svg>
+            <input
+              id="member-search"
+              type="search"
+              autocomplete="off"
+              placeholder={t.placeholder}
+              data-member-search
+            />
+            <button type="button" data-member-clear hidden>{t.clear}</button>
+          </div>
+        </form>
+
+        <div class="members-filter-row">
+          <div
+            class="member-filters"
+            data-member-filters
+            role="group"
+            aria-label={t.filterLabel}
+          >
+            {
+              memberFilters.map((filter, index) => (
+                <button
+                  type="button"
+                  data-filter={filter.id}
+                  aria-pressed={index === 0 ? "true" : "false"}
+                >
+                  {filter.label}
+                </button>
+              ))
+            }
+          </div>
+          <p class="members-results" data-member-results role="status" aria-live="polite">
+            {members.length} {members.length === 1 ? t.member : t.members}
+          </p>
+        </div>
+      </div>
+
+      <div class="members-empty" data-member-empty hidden>
+        <p>{t.empty}</p>
+        <button type="button" data-member-reset>{t.reset}</button>
+      </div>
+
+      <div
+        class="members-list"
+        data-member-index
+        data-member-singular={t.member}
+        data-member-plural={t.members}
+      >
+        {
+          members.map((member, index) => {
+            const searchText = [
+              member.data.name,
+              member.data.headline,
+              member.data.solution,
+              member.data.principle,
+              ...member.data.applications,
+              ...member.data.tags,
+            ].join(" ");
+
+            return (
+              <article
+                class="member-showcase"
+                data-member-card
+                data-filters={member.data.filters.join(" ")}
+                data-search={searchText}
+                aria-labelledby={`member-${member.id}`}
+              >
+                <div class="member-showcase__identity">
+                  <div class="member-showcase__index">
+                    <span>{String(index + 1).padStart(2, "0")}</span>
+                    {member.data.isNew ? <strong>{t.new}</strong> : null}
+                  </div>
+                  <div
+                    class:list={["member-showcase__logo", { "is-dark": member.data.logoOnDark }]}
+                    style={`--member-logo-scale: ${member.data.logoScale ?? 1}`}
+                  >
+                    <img
+                      src={withBase(member.data.logo)}
+                      alt={`${t.logo} ${member.data.name}`}
+                      width="180"
+                      height="100"
+                      loading={index < 3 ? "eager" : "lazy"}
+                      decoding="async"
+                    />
+                  </div>
+                  <h3 id={`member-${member.id}`}>{member.data.name}</h3>
+                  <p class="member-showcase__headline">{member.data.headline}</p>
+                  <p class="member-showcase__joined">{member.data.joined}</p>
+                </div>
+
+                <div class="member-showcase__explanation">
+                  <section>
+                    <p class="member-showcase__label"><span>01</span> {t.solution}</p>
+                    <p>{member.data.solution}</p>
+                  </section>
+                  <section>
+                    <p class="member-showcase__label"><span>02</span> {t.technologyPrinciple}</p>
+                    <p>{member.data.principle}</p>
+                  </section>
+                </div>
+
+                <aside class="member-showcase__uses">
+                  {member.data.keyFact ? (
+                    <p class="member-showcase__fact">
+                      <span>{t.keyFact}</span>
+                      <strong>{member.data.keyFact}</strong>
+                    </p>
+                  ) : null}
+                  <div>
+                    <p class="member-showcase__label"><span>03</span> {t.applications}</p>
+                    <ul>
+                      {member.data.applications.map((application) => <li>{application}</li>)}
+                    </ul>
+                  </div>
+                  <a class="member-showcase__link" href={withBase(locale === "fr" ? `/${member.id}/` : `/en/${member.id}/`)}>
+                    {t.view}
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </aside>
+              </article>
+            );
+          })
+        }
+      </div>
+    </section>
+  </div>
+</Base>
+
+<script>
+  const filtersRoot = document.querySelector<HTMLElement>("[data-member-filters]");
+  const cards = [...document.querySelectorAll<HTMLElement>("[data-member-card]")];
+  const searchForm = document.querySelector<HTMLFormElement>("[data-member-search-form]");
+  const searchInput = document.querySelector<HTMLInputElement>("[data-member-search]");
+  const clearButton = document.querySelector<HTMLButtonElement>("[data-member-clear]");
+  const resetButton = document.querySelector<HTMLButtonElement>("[data-member-reset]");
+  const result = document.querySelector<HTMLElement>("[data-member-results]");
+  const empty = document.querySelector<HTMLElement>("[data-member-empty]");
+  const indexRoot = document.querySelector<HTMLElement>("[data-member-index]");
+  const memberLabel = indexRoot?.dataset.memberSingular ?? "membre";
+  const membersLabel = indexRoot?.dataset.memberPlural ?? "membres";
+  const locale = document.documentElement.lang === "en" ? "en" : "fr";
+
+  let activeFilter = "all";
+
+  const normalize = (value: string) =>
+    value
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLocaleLowerCase(locale === "fr" ? "fr" : "en")
+      .trim();
+
+  const updateDirectory = () => {
+    const query = normalize(searchInput?.value ?? "");
+    let visible = 0;
+
+    cards.forEach((card) => {
+      const tokens = (card.dataset.filters ?? "").split(/\s+/).filter(Boolean);
+      const matchesFilter = activeFilter === "all" || tokens.includes(activeFilter);
+      const matchesSearch = !query || normalize(card.dataset.search ?? "").includes(query);
+      const isVisible = matchesFilter && matchesSearch;
+      card.toggleAttribute("hidden", !isVisible);
+      card.style.setProperty("--result-index", String(visible));
+      card.dataset.resultState = isVisible ? "visible" : "hidden";
+      if (!card.hidden) visible += 1;
+    });
+
+    if (result) result.textContent = `${visible} ${visible === 1 ? memberLabel : membersLabel}`;
+    if (empty) empty.hidden = visible !== 0;
+    if (clearButton) clearButton.hidden = query.length === 0;
+    indexRoot?.classList.toggle("has-filter", activeFilter !== "all" || query.length > 0);
+  };
+
+  filtersRoot?.addEventListener("click", (event) => {
+    const button = (event.target as HTMLElement).closest<HTMLButtonElement>("button[data-filter]");
+    if (!button) return;
+
+    activeFilter = button.dataset.filter ?? "all";
+    filtersRoot.querySelectorAll("button").forEach((item) => {
+      item.setAttribute("aria-pressed", String(item === button));
+    });
+    updateDirectory();
+  });
+
+  searchForm?.addEventListener("submit", (event) => event.preventDefault());
+  searchInput?.addEventListener("input", updateDirectory);
+
+  clearButton?.addEventListener("click", () => {
+    if (!searchInput) return;
+    searchInput.value = "";
+    searchInput.focus();
+    updateDirectory();
+  });
+
+  resetButton?.addEventListener("click", () => {
+    activeFilter = "all";
+    if (searchInput) searchInput.value = "";
+    filtersRoot?.querySelectorAll<HTMLButtonElement>("button[data-filter]").forEach((button) => {
+      button.setAttribute("aria-pressed", String(button.dataset.filter === "all"));
+    });
+    updateDirectory();
+    searchInput?.focus();
+  });
+
+  updateDirectory();
+</script>

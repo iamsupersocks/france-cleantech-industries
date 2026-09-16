@@ -1,0 +1,44 @@
+---
+import Base from "../layouts/Base.astro";
+import { withBase } from "../lib/paths";
+import { localizePath, type Locale } from "../lib/i18n";
+
+interface Props {
+  locale?: Locale;
+}
+
+const locale: Locale = Astro.props.locale ?? "fr";
+const copy = locale === "fr"
+  ? {
+      title: "Page introuvable",
+      description: "Cette adresse n’existe pas sur le site de France Cleantech Industries.",
+      text: "L’adresse demandée n’existe pas ou a été déplacée. Utilisez la navigation ou revenez à l’accueil.",
+      home: "Retour à l’accueil",
+    }
+  : {
+      title: "Page not found",
+      description: "This address does not exist on the France Cleantech Industries website.",
+      text: "The requested address does not exist or has moved. Use the navigation or return to the home page.",
+      home: "Return home",
+    };
+---
+
+<Base
+  title={copy.title}
+  description={copy.description}
+  path={localizePath("/404.html", locale)}
+  locale={locale}
+>
+  <div class="shell">
+    <header class="page-head">
+      <p class="hero-kicker">404</p>
+      <h1>{copy.title}</h1>
+    </header>
+    <p class="lede">
+      {copy.text}
+    </p>
+    <p>
+      <a class="button" href={withBase(localizePath("/", locale))}>{copy.home}</a>
+    </p>
+  </div>
+</Base>

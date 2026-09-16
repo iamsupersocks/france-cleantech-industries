@@ -1,0 +1,435 @@
+---
+import { getCollection, render, type CollectionEntry } from "astro:content";
+import Base from "../layouts/Base.astro";
+import { hasLocalImage } from "../lib/assets";
+import { withBase } from "../lib/paths";
+import {
+  formatLocalizedDate,
+  localizePath,
+  type Locale,
+} from "../lib/i18n";
+import "../styles/content-pages.css";
+import "../styles/member-detail.css";
+
+type MemberProps = {
+  kind: "member";
+  entry: CollectionEntry<"members"> | CollectionEntry<"membersEn">;
+  locale?: Locale;
+};
+type ArticleProps = {
+  kind: "article";
+  entry: CollectionEntry<"articles"> | CollectionEntry<"articlesEn">;
+  locale?: Locale;
+};
+export type Props = MemberProps | ArticleProps;
+
+export async function getStaticPaths() {
+  const members = await getCollection("members");
+  const articles = await getCollection("articles");
+  return [
+    ...members.map((entry) => ({
+      params: { slug: entry.id },
+      props: { kind: "member" as const, entry, locale: "fr" as Locale },
+    })),
+    ...articles.map((entry) => ({
+      params: { slug: entry.id },
+      props: { kind: "article" as const, entry, locale: "fr" as Locale },
+    })),
+  ];
+}
+
+const props = Astro.props as Props;
+const { kind, entry } = props;
+const locale: Locale = props.locale ?? "fr";
+const { Content } = await render(entry);
+const title = kind === "member" ? entry.data.name : entry.data.title;
+const description = kind === "member" ? entry.data.summary : entry.data.excerpt;
+const image = kind === "member" ? entry.data.logo : entry.data.image;
+const localVisual =
+  kind === "member" && entry.data.visual && hasLocalImage(entry.data.visual)
+    ? entry.data.visual
+    : "";
+const memberGallery =
+  kind === "member"
+    ? (entry.data.gallery ?? []).filter((item) => hasLocalImage(item.src))
+    : [];
+const allArticles = kind === "article"
+  ? await getCollection(locale === "fr" ? "articles" : "articlesEn")
+  : [];
+const related = allArticles
+  .filter((item) => item.id !== entry.id)
+  .sort((a, b) => b.data.date.localeCompare(a.data.date))
+  .slice(0, 3);
+const gallery = kind === "article" ? entry.data.gallery ?? [] : [];
+const availableGallery = gallery.filter((src) => hasLocalImage(src));
+const isExora = kind === "member" && entry.id === "exora";
+const isForum =
+  kind === "article" &&
+  entry.id === "france-cleantech-industries-et-le-forum-du-pexe";
+const copy = {
+  fr: {
+    showcases: "Toutes les vitrines",
+    showcase: "Vitrine technologique",
+    understandTechnology: "Comprendre la technologie",
+    logo: "Logo",
+    keyFact: "Repère clé",
+    understand: "Comprendre",
+    threePoints: "en trois points",
+    solution: "La solution",
+    principle: "Le principe technologique",
+    applications: "Les applications",
+    appliedAlt: "La technologie",
+    appliedTail: "en application",
+    images: "En images",
+    closer: "Voir la solution de plus près",
+    galleryIntro: "Équipement, architecture et identité technologique : des repères visuels pour comprendre la solution.",
+    company: "L’entreprise",
+    further: "Aller plus loin",
+    companyIntro: "Origine, performances, maturité et cas d’usage de la solution.",
+    website: "Visiter le site de",
+    otherMembers: "Découvrir les autres membres",
+    allNews: "Toutes les actualités",
+    articleInfo: "Informations sur l’article",
+    published: "Publié le",
+    author: "Auteur",
+    read: "Lire l’article",
+    viewpoint: "Le regard FCI",
+    industry: "Industrie · Cleantech",
+    forum: "Forum du PEXE · 2024",
+    inArticle: "Dans cet article",
+    forumNational: "Le Forum National des Éco-Entreprises",
+    innovations: "Les innovations industrielles",
+    eventFlow: "Le déroulé du Forum 2024",
+    showcasesInnovation: "Les vitrines de l’innovation",
+    eventPhotos: "Photos de l’événement",
+    inPictures: "En images",
+    illustration: "Illustration",
+    ctaTitle: "Contribuer à une transition énergétique réussie",
+    ctaText: "Découvrez les entreprises qui portent l’innovation industrielle française.",
+    members: "Nos membres",
+    continue: "À poursuivre",
+    moreNews: "D’autres actualités FCI",
+    readNews: "Lire l’actualité",
+  },
+  en: {
+    showcases: "All member showcases",
+    showcase: "Technology showcase",
+    understandTechnology: "Understand the technology",
+    logo: "Logo",
+    keyFact: "Key fact",
+    understand: "Understand",
+    threePoints: "in three points",
+    solution: "The solution",
+    principle: "Technology principle",
+    applications: "Applications",
+    appliedAlt: "The technology developed by",
+    appliedTail: "in operation",
+    images: "In pictures",
+    closer: "See the solution up close",
+    galleryIntro: "Equipment, architecture and technology identity: visual references that make the solution easier to understand.",
+    company: "The company",
+    further: "Go further",
+    companyIntro: "Origins, performance, maturity and real-world uses of the solution.",
+    website: "Visit the website of",
+    otherMembers: "Discover other members",
+    allNews: "All news",
+    articleInfo: "Article information",
+    published: "Published",
+    author: "Author",
+    read: "Read the article",
+    viewpoint: "FCI perspective",
+    industry: "Industry · Cleantech",
+    forum: "PEXE Forum · 2024",
+    inArticle: "In this article",
+    forumNational: "The National Eco-Business Forum",
+    innovations: "Industrial innovations",
+    eventFlow: "The 2024 Forum programme",
+    showcasesInnovation: "Innovation showcases",
+    eventPhotos: "Event photos",
+    inPictures: "In pictures",
+    illustration: "Image",
+    ctaTitle: "Help deliver a successful energy transition",
+    ctaText: "Discover the companies driving French industrial innovation.",
+    members: "Our members",
+    continue: "Continue reading",
+    moreNews: "More FCI news",
+    readNews: "Read the story",
+  },
+} as const;
+const t = copy[locale];
+const entryPath = locale === "fr" ? `/${entry.id}/` : `/en/${entry.id}/`;
+---
+
+<Base
+  title={title}
+  description={description}
+  path={entryPath}
+  locale={locale}
+  image={image || "/images/logo-fci.png"}
+>
+  {
+    kind === "member" ? (
+      <article class:list={["member-detail", { "member-detail--exora": isExora }]}>
+        <header class="member-detail__hero">
+          <div class="shell member-detail__hero-grid">
+            <div class="member-detail__hero-copy">
+              <a class="member-detail__back" href={withBase(localizePath("/membres/", locale))}>
+                <span aria-hidden="true">←</span> {t.showcases}
+              </a>
+              <p class="member-detail__eyebrow">{t.showcase} · {entry.data.headline}</p>
+              <h1>{entry.data.name}</h1>
+              <p class="member-detail__hero-solution">{entry.data.solution}</p>
+              <div class="member-detail__tags" aria-label="Technologies">
+                {entry.data.tags.map((tag) => <span>{tag}</span>)}
+              </div>
+              <p class="member-detail__joined">{entry.data.joined}</p>
+              <a class="member-detail__jump" href="#comprendre">
+                {t.understandTechnology}
+                <span aria-hidden="true">↓</span>
+              </a>
+            </div>
+            <div class="member-detail__identity">
+              <figure
+                class:list={["member-detail__logo-card", { "is-dark": entry.data.logoOnDark }]}
+                style={`--member-logo-scale: ${Math.min(entry.data.logoScale ?? 1, 2.2)}`}
+              >
+                {entry.data.logo ? (
+                  <img
+                    src={withBase(entry.data.logo)}
+                    alt={`${t.logo} ${entry.data.name}`}
+                    width="300"
+                    height="220"
+                  />
+                ) : (
+                  <strong>{entry.data.name}</strong>
+                )}
+              </figure>
+              {entry.data.keyFact ? (
+                <p class="member-detail__key-fact">
+                  <span>{t.keyFact}</span>
+                  <strong>{entry.data.keyFact}</strong>
+                </p>
+              ) : null}
+            </div>
+          </div>
+        </header>
+
+        <section id="comprendre" class="member-detail__overview">
+          <div class="shell">
+            <header class="member-detail__overview-head">
+              <div>
+                <p class="member-detail__section-number">01 — {t.understand}</p>
+                <h2>{locale === "fr" ? `La technologie de ${entry.data.name}, ${t.threePoints}` : `${entry.data.name} technology, ${t.threePoints}`}</h2>
+              </div>
+              <p>{entry.data.summary}</p>
+            </header>
+            <div class="member-detail__overview-grid">
+              <article>
+                <p class="member-detail__overview-label"><span>01</span> {t.solution}</p>
+                <p>{entry.data.solution}</p>
+              </article>
+              <article>
+                <p class="member-detail__overview-label"><span>02</span> {t.principle}</p>
+                <p>{entry.data.principle}</p>
+              </article>
+              <article>
+                <p class="member-detail__overview-label"><span>03</span> {t.applications}</p>
+                <ul>
+                  {entry.data.applications.map((application) => <li>{application}</li>)}
+                </ul>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        {localVisual ? (
+          <figure
+            class:list={[
+              "member-detail__visual",
+              { "is-contain": entry.data.visualFit === "contain" },
+            ]}
+          >
+            <div class="shell">
+              <img
+                src={withBase(localVisual)}
+                alt={entry.data.visualAlt ?? `${t.appliedAlt} ${entry.data.name} ${t.appliedTail}`}
+                width="1800"
+                height="1200"
+              />
+              <figcaption>
+                {entry.data.visualCaption ?? `${t.appliedAlt} ${entry.data.name} ${t.appliedTail}.`}
+              </figcaption>
+            </div>
+          </figure>
+        ) : null}
+
+        {memberGallery.length ? (
+          <section class="member-detail__gallery" aria-labelledby="member-gallery-title">
+            <div class="shell">
+              <header class="member-detail__gallery-head">
+                <div>
+                  <p class="member-detail__section-number">02 — {t.images}</p>
+                  <h2 id="member-gallery-title">{t.closer}</h2>
+                </div>
+                <p>
+                  {t.galleryIntro}
+                </p>
+              </header>
+              <div class="member-detail__gallery-grid">
+                {memberGallery.map((item, index) => (
+                  <figure class:list={["member-detail__gallery-item", { "is-contain": item.fit === "contain" }]}> 
+                    <div class="member-detail__gallery-image">
+                      <img src={withBase(item.src)} alt={item.alt} width="1200" height="900" loading="lazy" />
+                    </div>
+                    <figcaption>
+                      <span>{String(index + 1).padStart(2, "0")}</span>
+                      {item.caption ?? item.alt}
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            </div>
+          </section>
+        ) : null}
+
+        <section class="member-detail__body">
+          <div class="shell member-detail__body-grid">
+            <aside class="member-detail__body-aside">
+              <p class="member-detail__section-number">{memberGallery.length ? "03" : "02"} — {t.company}</p>
+              <h2>{t.further}</h2>
+              <p>{t.companyIntro}</p>
+            </aside>
+            <div class="member-detail__body-content">
+              <article class="prose member-detail__prose">
+                <Content />
+              </article>
+              <div class="member-detail__actions">
+                {entry.data.website ? (
+                  <a class="member-detail__button" href={entry.data.website} rel="noreferrer">
+                    {t.website} {entry.data.name} <span aria-hidden="true">↗</span>
+                  </a>
+                ) : null}
+                <a class="member-detail__button member-detail__button--outline" href={withBase(localizePath("/membres/", locale))}>
+                  {t.otherMembers} <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </article>
+    ) : (
+      <article class:list={["article-detail", { "article-detail--forum": isForum }]}>
+        <header class="article-detail__hero">
+          <div class="shell article-detail__hero-grid">
+            <div class="article-detail__hero-copy">
+              <a class="article-detail__back" href={withBase(localizePath("/actualites/", locale))}>
+                <span aria-hidden="true">←</span> {t.allNews}
+              </a>
+              <p class="article-detail__category">{entry.data.category} · France Cleantech Industries</p>
+              <h1>{entry.data.title}</h1>
+              <p class="article-detail__excerpt">{entry.data.excerpt}</p>
+              <dl class="article-detail__meta" aria-label={t.articleInfo}>
+                <div>
+                  <dt>{t.published}</dt>
+                  <dd><time datetime={entry.data.date}>{formatLocalizedDate(entry.data.date, locale)}</time></dd>
+                </div>
+                <div>
+                  <dt>{t.author}</dt>
+                  <dd>France Cleantech Industries</dd>
+                </div>
+              </dl>
+              <a class="article-detail__start" href="#debut-lecture">
+                {t.read} <span aria-hidden="true">↓</span>
+              </a>
+            </div>
+
+            <figure class="article-detail__hero-visual">
+              <div class="article-detail__hero-image">
+                <img src={withBase(entry.data.image)} alt="" width="1200" height="628" />
+              </div>
+              <figcaption>
+                <span>{t.viewpoint}</span>
+                <strong>{isForum ? t.forum : t.industry}</strong>
+              </figcaption>
+            </figure>
+          </div>
+        </header>
+
+        <div id="debut-lecture" class="shell article-detail__body">
+          <div class:list={["article-detail__reading", { "has-toc": isForum }]}>
+            {isForum ? (
+              <aside class="article-detail__toc-wrap">
+                <details class="article-detail__toc" open>
+                  <summary>{t.inArticle}</summary>
+                  <ol>
+                    <li><a href="#forum-national">{t.forumNational}</a></li>
+                    <li><a href="#innovations">{t.innovations}</a></li>
+                    <li><a href="#evenements">{t.eventFlow}</a></li>
+                    <li><a href="#vitrines">{t.showcasesInnovation}</a></li>
+                    {availableGallery.length ? <li><a href="#photos-evenement">{t.eventPhotos}</a></li> : null}
+                  </ol>
+                </details>
+              </aside>
+            ) : null}
+
+            <div class="prose article-detail__prose">
+              <Content />
+            </div>
+          </div>
+
+          {availableGallery.length ? (
+            <section id="photos-evenement" class="article-detail__gallery" aria-labelledby="gallery-title">
+              <header class="article-detail__section-head">
+                <p>{t.inPictures}</p>
+                <h2 id="gallery-title">{t.eventPhotos}</h2>
+              </header>
+              <div class="article-detail__gallery-grid">
+                {availableGallery.map((src, index) => (
+                  <img
+                    src={withBase(src)}
+                    alt={`${t.illustration} ${index + 1} — ${entry.data.title}`}
+                    width="1200"
+                    height="800"
+                  />
+                ))}
+              </div>
+            </section>
+          ) : null}
+
+          <aside class="article-detail__fci-cta">
+            <img src={withBase("/images/logo-fci.png")} alt="France Cleantech Industries" width="220" height="90" />
+            <div>
+              <h2>{t.ctaTitle}</h2>
+              <p>{t.ctaText}</p>
+            </div>
+            <a class="article-detail__start" href={withBase(localizePath("/membres/", locale))}>{t.members}</a>
+          </aside>
+
+          {related.length ? (
+            <section class="article-detail__related" aria-labelledby="related-title">
+              <header class="article-detail__section-head">
+                <p>{t.continue}</p>
+                <h2 id="related-title">{t.moreNews}</h2>
+              </header>
+              <div class="article-detail__related-grid">
+                {related.map((article) => (
+                  <a href={withBase(locale === "fr" ? `/${article.id}/` : `/en/${article.id}/`)}>
+                    <figure>
+                      <img src={withBase(article.data.image)} alt="" width="400" height="250" />
+                    </figure>
+                    <div class="article-detail__related-copy">
+                      <time datetime={article.data.date}>{formatLocalizedDate(article.data.date, locale)}</time>
+                      <h3>{article.data.title}</h3>
+                      <p>{article.data.excerpt}</p>
+                      <span>{t.readNews} <b aria-hidden="true">↗</b></span>
+                    </div>
+                  </a>
+                ))}
+              </div>
+            </section>
+          ) : null}
+        </div>
+      </article>
+    )
+  }
+</Base>

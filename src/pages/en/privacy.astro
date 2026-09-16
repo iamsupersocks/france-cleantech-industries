@@ -1,0 +1,57 @@
+---
+import Base from "../../layouts/Base.astro";
+import { siteConfig } from "../../lib/site";
+import "../../styles/legal-page.css";
+---
+
+<Base
+  title="Privacy policy"
+  description="France Cleantech Industries privacy and data protection policy."
+  path="/en/privacy/"
+  alternatePath="/confidentialite/"
+  locale="en"
+>
+  <section class="legal-page" aria-labelledby="privacy-title">
+    <div class="shell legal-page__layout">
+      <header class="legal-page__intro">
+        <p class="legal-page__eyebrow">Your data · your rights</p>
+        <h1 id="privacy-title">Privacy policy</h1>
+        <p class="legal-page__lead">This page explains which data may be processed when you visit the website or contact the association.</p>
+        <p class="legal-page__updated">Last updated: 31 August 2026</p>
+      </header>
+
+      <div class="legal-page__content">
+        <section class="legal-section">
+          <h2>Data controller</h2>
+          <p>The controller is <strong>France Cleantech Industries (FCI)</strong>, a French non-profit association under the Act of 1 July 1901, with registered office at 68 boulevard du Général Koenig, 92200 Neuilly-sur-Seine, France.</p>
+          <p>For privacy questions, email <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>.</p>
+        </section>
+
+        <section class="legal-section">
+          <h2>Data and purposes</h2>
+          <h3>When you browse the website</h3>
+          <p>The hosting provider may process technical data required to deliver and secure the website, including IP address, request date and time, requested page, browser and operating system. This is based on FCI’s legitimate interest in operating and protecting its website.</p>
+          <h3>When you contact us</h3>
+          <p>The contact form prepares a message in your own email application; it does not transmit or store your entries on the website server. If you then send the email, FCI processes the contact details and content you provide to answer your request.</p>
+        </section>
+
+        <section class="legal-section">
+          <h2>Search Console, cookies and third parties</h2>
+          <p>FCI uses Google Search Console to monitor how the website appears in Google Search. Domain ownership is confirmed with a technical verification token. The website currently includes no Google Analytics, Google Tag Manager, advertising or profiling tool.</p>
+          <p class="legal-callout"><strong>No cookie banner is required for the current setup:</strong> the website does not place non-essential trackers that require consent.</p>
+          <p>Fonts are hosted with the website rather than loaded from Google. LinkedIn, YouTube and member links only connect you to those services when you choose to open them; their own policies then apply.</p>
+        </section>
+
+        <section class="legal-section">
+          <h2>Recipients and retention</h2>
+          <p>Messages are accessible only to authorised FCI representatives and, when necessary, confidential technical providers. Correspondence is kept for as long as needed to handle the request, then archived or deleted in line with legal duties and legitimate follow-up needs. Technical hosting logs are managed by Hostinger under its service terms and security measures.</p>
+        </section>
+
+        <section class="legal-section">
+          <h2>Your rights</h2>
+          <p>Depending on your situation, you may request access, rectification, erasure or restriction, and object to certain processing. Exercise your rights by emailing <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>. If you remain dissatisfied, you may lodge a complaint with the French data protection authority, the <a href="https://www.cnil.fr/" rel="noreferrer">CNIL</a>.</p>
+        </section>
+      </div>
+    </div>
+  </section>
+</Base>

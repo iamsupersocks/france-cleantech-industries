@@ -1,0 +1,30 @@
+{
+  "note": "Inventaire vérifié à partir de la sauvegarde publique WordPress OVH du 27 août 2026. Les médias récupérés sont conservés avec leur empreinte dans archive/wordpress-public-assets.",
+  "recovery": {
+    "publishedPagesAndPosts": 36,
+    "referencedOriginals": 124,
+    "recoveredOriginals": 122,
+    "recoveredBytes": "31 MB",
+    "manifest": "archive/wordpress-public-assets/recovery-manifest.json"
+  },
+  "missing": [
+    {
+      "id": "entent-video-2022",
+      "path": "2022/10/VFINAL-ENTENT-13102022-sub-EN.mp4",
+      "impact": "Ancienne vidéo optionnelle de la fiche Entent. La photo de la machine PULSE et le schéma du procédé ont été récupérés et intégrés."
+    },
+    {
+      "id": "contact-decoration",
+      "path": "2023/11/insurance-01.png",
+      "impact": "Petite illustration décorative de l’ancien formulaire de contact, sans contenu éditorial."
+    }
+  ],
+  "integrated": [
+    "portraits du bureau",
+    "visuels et schémas des fiches entreprises",
+    "galeries des articles Forum du PEXE et Enertime / Stolect",
+    "illustrations de l’étude sur le financement",
+    "couverture Watts Else",
+    "visuel EXORA"
+  ]
+}

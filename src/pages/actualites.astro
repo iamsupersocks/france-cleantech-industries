@@ -1,0 +1,391 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../layouts/Base.astro";
+import { withBase } from "../lib/paths";
+import {
+  formatLocalizedDate,
+  localizePath,
+  type Locale,
+} from "../lib/i18n";
+import "../styles/actualites-page.css";
+
+interface Props {
+  locale?: Locale;
+}
+
+const locale: Locale = Astro.props.locale ?? "fr";
+const [articleEntries, memberEntries] = await Promise.all([
+  getCollection(locale === "fr" ? "articles" : "articlesEn"),
+  getCollection(locale === "fr" ? "members" : "membersEn"),
+]);
+const articles = articleEntries.sort((a, b) =>
+  b.data.date.localeCompare(a.data.date),
+);
+const [featured] = articles;
+const categories = Array.from(
+  new Set(articles.map((article) => article.data.category)),
+);
+const memberCount = memberEntries.filter((member) => member.data.listed).length;
+const copy = {
+  fr: {
+    title: "Actualités",
+    description: "Événements, avancées des membres et décryptages de France Cleantech Industries.",
+    eyebrow: "Le journal de France Cleantech Industries",
+    intro: "Événements, avancées de nos membres et décryptages des dispositifs qui façonnent l’industrie française de la transition énergétique.",
+    jump: "Voir les publications",
+    featuredKicker: "À la une",
+    featuredTitle: "Le dernier article",
+    featuredText: "Le regard de FCI sur les projets, les rencontres et les technologies qui font avancer la filière.",
+    latest: "Dernière publication",
+    read: "Lire l’article",
+    feed: "Le fil FCI",
+    all: "Toutes les publications",
+    archiveText: "Explorez les temps forts de l’association, les réussites de ses membres et nos analyses des enjeux industriels.",
+    search: "Rechercher",
+    placeholder: "Un sujet, une entreprise…",
+    filter: "Filtrer par thème",
+    allFilter: "Tout",
+    clear: "Effacer les filtres",
+    publication: "publication",
+    publications: "publications",
+    topics: "Industrie · Innovation · Transition énergétique",
+    empty: "Aucune publication ne correspond à votre recherche.",
+    showAll: "Afficher toutes les publications",
+    collective: "Le collectif derrière ces actualités",
+    collectiveTitle: "entreprises industrielles réunies par une même ambition",
+    collectiveText: "Découvrez leurs technologies, leurs applications et les défis industriels auxquels elles répondent concrètement.",
+    showcases: "Voir les vitrines",
+    contact: "Échanger avec FCI",
+  },
+  en: {
+    title: "News",
+    description: "Events, member achievements and analysis from France Cleantech Industries.",
+    eyebrow: "The France Cleantech Industries journal",
+    intro: "Events, progress from our members and analysis of the policies shaping France’s industrial energy transition.",
+    jump: "View publications",
+    featuredKicker: "Featured",
+    featuredTitle: "Latest article",
+    featuredText: "FCI’s perspective on the projects, meetings and technologies moving the sector forward.",
+    latest: "Latest publication",
+    read: "Read the article",
+    feed: "FCI news feed",
+    all: "All publications",
+    archiveText: "Explore the association’s milestones, our members’ achievements and our analysis of industrial challenges.",
+    search: "Search",
+    placeholder: "A topic or company…",
+    filter: "Filter by topic",
+    allFilter: "All",
+    clear: "Clear filters",
+    publication: "publication",
+    publications: "publications",
+    topics: "Industry · Innovation · Energy transition",
+    empty: "No publication matches your search.",
+    showAll: "Show all publications",
+    collective: "The collective behind these stories",
+    collectiveTitle: "industrial companies united by one ambition",
+    collectiveText: "Explore their technologies, applications and the industrial challenges they address in practice.",
+    showcases: "View member showcases",
+    contact: "Talk to FCI",
+  },
+} as const;
+const t = copy[locale];
+---
+
+<Base
+  title={t.title}
+  description={t.description}
+  path={localizePath("/actualites/", locale)}
+  locale={locale}
+>
+  <div class="news-page">
+    <section class="news-hero" aria-labelledby="news-title">
+      <div class="shell news-hero__grid">
+        <div class="news-hero__copy">
+          <p class="news-eyebrow">{t.eyebrow}</p>
+          <h1 id="news-title">{t.title}</h1>
+        </div>
+
+        <div class="news-hero__lead">
+          <p class="news-hero__intro">
+            {t.intro}
+          </p>
+          <a class="news-hero__jump" href="#journal">
+            {t.jump} <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    {
+      featured ? (
+        <section class="news-featured" aria-labelledby="featured-title">
+          <div class="shell">
+            <header class="news-section-head">
+              <div>
+                <p>{t.featuredKicker}</p>
+                <h2 id="featured-title">{t.featuredTitle}</h2>
+              </div>
+              <p>
+                {t.featuredText}
+              </p>
+            </header>
+
+            <article class="news-featured__article">
+              <a href={withBase(locale === "fr" ? `/${featured.id}/` : `/en/${featured.id}/`)}>
+                <figure
+                  class:list={[
+                    "news-featured__media",
+                    { "is-contain": featured.data.imageFit === "contain" },
+                  ]}
+                >
+                  <img
+                    src={withBase(featured.data.image)}
+                    alt=""
+                    width="1280"
+                    height="800"
+                    decoding="async"
+                  />
+                  <figcaption>01 · {t.latest}</figcaption>
+                </figure>
+                <div class="news-featured__copy">
+                  <p class="news-meta">
+                    <span>{featured.data.category}</span>
+                    <time datetime={featured.data.date}>
+                      {formatLocalizedDate(featured.data.date, locale)}
+                    </time>
+                  </p>
+                  <h3>{featured.data.title}</h3>
+                  <p>{featured.data.excerpt}</p>
+                  <span class="news-read-link">
+                    {t.read} <b aria-hidden="true">↗</b>
+                  </span>
+                </div>
+              </a>
+            </article>
+          </div>
+        </section>
+      ) : null
+    }
+
+    <section id="journal" class="news-archive" aria-labelledby="archive-title">
+      <div class="shell">
+        <header class="news-archive__head">
+          <div>
+            <p>{t.feed}</p>
+            <h2 id="archive-title">{t.all}</h2>
+          </div>
+          <p>
+            {t.archiveText}
+          </p>
+        </header>
+
+        <form class="news-controls" data-news-controls>
+          <div class="news-search-field">
+            <label for="news-q">{t.search}</label>
+            <div class="news-search-input">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                <circle cx="11" cy="11" r="6.5"></circle>
+                <path d="m16 16 4 4"></path>
+              </svg>
+              <input
+                id="news-q"
+                type="search"
+                name="s"
+                placeholder={t.placeholder}
+                autocomplete="off"
+              />
+            </div>
+          </div>
+
+          <fieldset class="news-filters">
+            <legend>{t.filter}</legend>
+            <div>
+              <button
+                type="button"
+                data-news-filter="all"
+                aria-pressed="true">{t.allFilter}</button
+              >
+              {
+                categories.map((category) => (
+                  <button
+                    type="button"
+                    data-news-filter={category}
+                    aria-pressed="false"
+                  >
+                    {category}
+                  </button>
+                ))
+              }
+            </div>
+          </fieldset>
+
+          <button class="news-reset" type="button" data-news-reset hidden>
+            {t.clear}
+          </button>
+        </form>
+
+        <div class="news-results-bar">
+          <p data-news-results aria-live="polite">
+            {articles.length} {articles.length === 1 ? t.publication : t.publications}
+          </p>
+          <span aria-hidden="true">
+            {t.topics}
+          </span>
+        </div>
+
+        <ol
+          class="news-list"
+          data-publication-singular={t.publication}
+          data-publication-plural={t.publications}
+        >
+          {
+            articles.map((article, index) => (
+              <li
+                data-news-item
+                data-category={article.data.category}
+                data-search={`${article.data.title} ${article.data.excerpt} ${article.data.category}`.toLowerCase()}
+              >
+                <a href={withBase(locale === "fr" ? `/${article.id}/` : `/en/${article.id}/`)}>
+                  <span class="news-list__number" aria-hidden="true">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <figure
+                    class:list={[
+                      "news-list__media",
+                      { "is-contain": article.data.imageFit === "contain" },
+                    ]}
+                  >
+                    <img
+                      src={withBase(article.data.image)}
+                      alt=""
+                      width="800"
+                      height="500"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </figure>
+                  <div class="news-list__copy">
+                    <p class="news-meta">
+                      <span>{article.data.category}</span>
+                      <time datetime={article.data.date}>
+                        {formatLocalizedDate(article.data.date, locale)}
+                      </time>
+                    </p>
+                    <h3>{article.data.title}</h3>
+                    <p>{article.data.excerpt}</p>
+                  </div>
+                  <span class="news-list__arrow" aria-hidden="true">↗</span>
+                </a>
+              </li>
+            ))
+          }
+        </ol>
+
+        <div class="news-empty" data-news-empty hidden>
+          <p>{t.empty}</p>
+          <button type="button" data-news-reset>
+            {t.showAll}
+          </button>
+        </div>
+
+        <aside class="news-join">
+          <div>
+            <p>{t.collective}</p>
+            <h2>
+              {memberCount} {t.collectiveTitle}
+            </h2>
+          </div>
+          <p>
+            {t.collectiveText}
+          </p>
+          <div class="news-join__actions">
+            <a class="button" href={withBase(localizePath("/membres/", locale))}>{t.showcases}</a>
+            <a href={withBase(localizePath("/contact/", locale))}>
+              {t.contact} <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("[data-news-controls]");
+  const input = form?.querySelector<HTMLInputElement>("#news-q");
+  const items = Array.from(
+    document.querySelectorAll<HTMLElement>("[data-news-item]"),
+  );
+  const filterButtons = Array.from(
+    document.querySelectorAll<HTMLButtonElement>("[data-news-filter]"),
+  );
+  const resetButtons = Array.from(
+    document.querySelectorAll<HTMLButtonElement>("[data-news-reset]"),
+  );
+  const result = document.querySelector<HTMLElement>("[data-news-results]");
+  const empty = document.querySelector<HTMLElement>("[data-news-empty]");
+  const list = document.querySelector<HTMLElement>(".news-list");
+  const publicationLabel = list?.dataset.publicationSingular ?? "publication";
+  const publicationsLabel = list?.dataset.publicationPlural ?? "publications";
+  let activeCategory = "all";
+
+  const normalized = (value: string) =>
+    value
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .trim();
+
+  const applyFilters = () => {
+    const query = normalized(input?.value ?? "");
+    let visible = 0;
+
+    items.forEach((item) => {
+      const matchesQuery =
+        !query || normalized(item.dataset.search ?? "").includes(query);
+      const matchesCategory =
+        activeCategory === "all" || item.dataset.category === activeCategory;
+      item.hidden = !(matchesQuery && matchesCategory);
+      if (!item.hidden) visible += 1;
+    });
+
+    filterButtons.forEach((button) => {
+      button.setAttribute(
+        "aria-pressed",
+        String(button.dataset.newsFilter === activeCategory),
+      );
+    });
+
+    const hasFilters = Boolean(query) || activeCategory !== "all";
+    resetButtons.forEach((button, index) => {
+      if (index === 0) button.hidden = !hasFilters;
+    });
+    if (empty) empty.hidden = visible !== 0;
+    if (result) {
+      result.textContent = `${visible} ${visible === 1 ? publicationLabel : publicationsLabel}`;
+    }
+  };
+
+  form?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    applyFilters();
+  });
+
+  input?.addEventListener("input", applyFilters);
+
+  filterButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      activeCategory = button.dataset.newsFilter ?? "all";
+      applyFilters();
+    });
+  });
+
+  resetButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      activeCategory = "all";
+      if (input) input.value = "";
+      applyFilters();
+      input?.focus();
+    });
+  });
+</script>

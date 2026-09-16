@@ -1,0 +1,44 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../layouts/Base.astro";
+import DocumentLibrary from "../components/DocumentLibrary.astro";
+import { localizePath, type Locale } from "../lib/i18n";
+
+interface Props {
+  locale?: Locale;
+}
+
+const locale: Locale = Astro.props.locale ?? "fr";
+const documents = (await getCollection(locale === "fr" ? "documents" : "documentsEn")).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const initial = Astro.url.searchParams.get("s")?.trim() ?? "";
+const title = locale === "fr" ? "Recherche de documents" : "Document search";
+const description = locale === "fr"
+  ? "Recherche dans la bibliothèque de documents de France Cleantech Industries."
+  : "Search the France Cleantech Industries document library.";
+const kicker = locale === "fr" ? "Bibliothèque FCI" : "FCI library";
+const lead = locale === "fr"
+  ? "Recherchez un sujet, une étude ou une prise de position dans l’ensemble des publications de l’association."
+  : "Search all association publications by topic, study or public-policy position.";
+---
+
+<Base
+  title={title}
+  description={description}
+  path={localizePath("/document-search/", locale)}
+  locale={locale}
+>
+  <div class="document-index-page">
+    <header class="document-index-hero document-index-hero--search">
+      <div class="shell document-index-hero__inner">
+        <p>{kicker}</p>
+        <h1>{title}</h1>
+        <p>{lead}</p>
+      </div>
+    </header>
+    <div class="shell document-index-body">
+      <DocumentLibrary documents={documents} initial={initial} locale={locale} />
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,33 @@
+---
+import { getCollection, type CollectionEntry } from "astro:content";
+import DetailPage from "../[slug].astro";
+
+export async function getStaticPaths() {
+  const members = await getCollection("membersEn");
+  const articles = await getCollection("articlesEn");
+  return [
+    ...members.map((entry) => ({
+      params: { slug: entry.id },
+      props: { kind: "member" as const, entry },
+    })),
+    ...articles.map((entry) => ({
+      params: { slug: entry.id },
+      props: { kind: "article" as const, entry },
+    })),
+  ];
+}
+
+const { kind, entry } = Astro.props;
+const compatibleProps =
+  kind === "member"
+    ? {
+        kind: "member" as const,
+        entry: entry as unknown as CollectionEntry<"members">,
+      }
+    : {
+        kind: "article" as const,
+        entry: entry as unknown as CollectionEntry<"articles">,
+      };
+---
+
+<DetailPage {...compatibleProps} locale="en" />

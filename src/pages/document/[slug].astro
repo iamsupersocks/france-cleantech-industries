@@ -1,0 +1,140 @@
+---
+import { getCollection, render, type CollectionEntry } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import { withBase } from "../../lib/paths";
+import {
+  formatLocalizedDate,
+  type Locale,
+} from "../../lib/i18n";
+import "../../styles/document-page.css";
+
+export async function getStaticPaths() {
+  const documents = await getCollection("documents");
+  return documents.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry, locale: "fr" as Locale },
+  }));
+}
+
+interface Props {
+  entry: CollectionEntry<"documents"> | CollectionEntry<"documentsEn">;
+  locale?: Locale;
+}
+
+const { entry, locale = "fr" } = Astro.props as Props;
+const { Content } = await render(entry);
+const copy = locale === "fr"
+  ? {
+      library: "Bibliothèque documentaire",
+      info: "Informations sur le document",
+      read: "Lire le document",
+      download: "Télécharger le PDF",
+      readerKicker: "Lecture en ligne",
+      readerTitle: "Consulter le document",
+      fullscreen: "Ouvrir en plein écran",
+      readerFallback: "La liseuse ne s’affiche pas sur votre appareil ? Ouvrez le PDF en plein écran.",
+      readerLabel: "Document PDF intégré",
+      fileType: "Type de fichier :",
+      categories: "Catégories :",
+      back: "Tous les documents",
+      backLabel: "Retour",
+      pdfNote: "",
+    }
+  : {
+      library: "Document library",
+      info: "Document information",
+      read: "Read the document",
+      download: "Download the original PDF",
+      readerKicker: "Online reader",
+      readerTitle: "Read the document",
+      fullscreen: "Open full screen",
+      readerFallback: "If the reader is not available on your device, open the PDF full screen.",
+      readerLabel: "Embedded PDF document",
+      fileType: "File type:",
+      categories: "Category:",
+      back: "All documents",
+      backLabel: "Back",
+      pdfNote: "This official FCI PDF is currently available in French only.",
+    };
+const categoryLabel = locale === "fr"
+  ? entry.data.category
+  : ({ Annonces: "Announcements", Communiqué: "Press releases", Études: "Studies" }[entry.data.category] ?? entry.data.category);
+const entryPath = locale === "fr" ? `/document/${entry.id}/` : `/en/document/${entry.id}/`;
+const pdfUrl = withBase(entry.data.file);
+const readerUrl = `${pdfUrl}#view=FitH&toolbar=1&navpanes=0`;
+---
+
+<Base
+  title={entry.data.title}
+  description={entry.data.summary}
+  path={entryPath}
+  locale={locale}
+>
+  <article class="document-detail">
+    <header class="shell document-detail__header">
+      <p class="document-detail__type">{copy.library}</p>
+      <h1>{entry.data.title}</h1>
+      {
+        entry.data.date ? (
+          <p class="document-detail__date">
+            <time datetime={entry.data.date}>{formatLocalizedDate(entry.data.date, locale)}</time>
+          </p>
+        ) : null
+      }
+    </header>
+
+    <div class="shell document-detail__layout">
+      <article class="prose document-detail__content">
+        <Content />
+        {copy.pdfNote ? <p><strong>{copy.pdfNote}</strong></p> : null}
+      </article>
+      <aside class="document-detail__info" aria-label={copy.info}>
+        <a class="document-detail__read" href="#lecture">
+          {copy.read}
+        </a>
+        <a class="document-detail__download" href={pdfUrl} download>
+          {copy.download}
+        </a>
+        <dl>
+          <div>
+            <dt>{copy.fileType}</dt>
+            <dd>pdf</dd>
+          </div>
+          <div>
+            <dt>{copy.categories}</dt>
+            <dd>{categoryLabel}</dd>
+          </div>
+        </dl>
+      </aside>
+    </div>
+
+    <section id="lecture" class="shell document-detail__reader" aria-labelledby="document-reader-title">
+      <header class="document-detail__reader-head">
+        <div>
+          <p class="document-detail__reader-kicker">{copy.readerKicker}</p>
+          <h2 id="document-reader-title">{copy.readerTitle}</h2>
+        </div>
+        <div class="document-detail__reader-actions">
+          <a href={pdfUrl} target="_blank" rel="noreferrer">{copy.fullscreen}</a>
+          <a href={pdfUrl} download>{copy.download}</a>
+        </div>
+      </header>
+      <div class="document-detail__viewer">
+        <iframe
+          src={readerUrl}
+          title={`${copy.readerLabel} — ${entry.data.title}`}
+          loading="eager"
+        ></iframe>
+      </div>
+      <p class="document-detail__reader-fallback">
+        {copy.readerFallback} <a href={pdfUrl} target="_blank" rel="noreferrer">{copy.fullscreen}</a>
+      </p>
+    </section>
+
+    <nav class="shell document-detail__back" aria-label={copy.backLabel}>
+      <a href={withBase(locale === "fr" ? "/documents-france-cleantech-industries/" : "/en/documents/")}>
+        ← {copy.back}
+      </a>
+    </nav>
+  </article>
+</Base>

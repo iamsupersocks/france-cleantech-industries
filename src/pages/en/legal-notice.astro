@@ -1,0 +1,72 @@
+---
+import Base from "../../layouts/Base.astro";
+import { siteConfig } from "../../lib/site";
+import "../../styles/legal-page.css";
+---
+
+<Base
+  title="Legal notice"
+  description="Legal notice and website terms of use for France Cleantech Industries."
+  path="/en/legal-notice/"
+  alternatePath="/mentions-legales/"
+  locale="en"
+>
+  <section class="legal-page" aria-labelledby="legal-title">
+    <div class="shell legal-page__layout">
+      <header class="legal-page__intro">
+        <p class="legal-page__eyebrow">Publisher · hosting · use</p>
+        <h1 id="legal-title">Legal notice</h1>
+        <p class="legal-page__lead">Information about the association publishing this website and the essential rules governing its content.</p>
+        <p class="legal-page__updated">Last updated: 31 August 2026</p>
+      </header>
+
+      <div class="legal-page__content">
+        <section class="legal-section">
+          <h2>Website publisher</h2>
+          <dl class="legal-facts">
+            <div><dt>Name</dt><dd>France Cleantech Industries (FCI)</dd></div>
+            <div><dt>Legal form</dt><dd>French non-profit association under the Act of 1 July 1901</dd></div>
+            <div><dt>Registered office</dt><dd>68 boulevard du Général Koenig, 92200 Neuilly-sur-Seine, France</dd></div>
+            <div><dt>RNA</dt><dd>W922020174</dd></div>
+            <div><dt>SIREN</dt><dd>923 451 595</dd></div>
+            <div><dt>Established</dt><dd>5 April 2023</dd></div>
+            <div><dt>President</dt><dd>Frédéric Thévenod</dd></div>
+            <div><dt>Contact</dt><dd><a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a></dd></div>
+          </dl>
+          <p>The publication director is the association’s President, Frédéric Thévenod.</p>
+        </section>
+
+        <section class="legal-section">
+          <h2>Hosting</h2>
+          <p>The website is hosted by <strong>Hostinger International Ltd.</strong>, 61 Lordou Vironos Street, 6023 Larnaca, Cyprus. Website: <a href="https://www.hostinger.com/" rel="noreferrer">hostinger.com</a>.</p>
+        </section>
+
+        <section class="legal-section">
+          <h2>Intellectual property</h2>
+          <p>The website structure, text, visuals, brands, logos, documents and other content are protected by the intellectual property rights of FCI, its members or their respective authors. Publication does not transfer any rights.</p>
+          <p>Substantial reproduction, representation, adaptation or distribution requires prior permission from the rights holder, except where permitted by law. Short quotations must clearly state the source and link to the relevant page.</p>
+        </section>
+
+        <section class="legal-section">
+          <h2>Terms of use</h2>
+          <ul>
+            <li>Use the website lawfully and fairly, without impairing its security or availability.</li>
+            <li>Do not attempt to access non-public areas, data or functions.</li>
+            <li>Do not reuse published contact details for automated or abusive solicitation.</li>
+            <li>Do not take FCI content out of context or imply a partnership or endorsement that does not exist.</li>
+          </ul>
+        </section>
+
+        <section class="legal-section">
+          <h2>Liability and external links</h2>
+          <p>FCI aims to publish accurate, current information but cannot guarantee permanent completeness. The website is provided for information and does not constitute personalised legal, financial or technical advice. FCI does not control third-party content, availability or privacy practices.</p>
+        </section>
+
+        <section class="legal-section">
+          <h2>Personal data</h2>
+          <p>Our data practices and your rights are described in the <a href="/en/privacy/">privacy policy</a>.</p>
+        </section>
+      </div>
+    </div>
+  </section>
+</Base>

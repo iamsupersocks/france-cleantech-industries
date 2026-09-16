@@ -1,0 +1,16 @@
+---
+import { getCollection, type CollectionEntry } from "astro:content";
+import DocumentPage from "../../document/[slug].astro";
+
+export async function getStaticPaths() {
+  const documents = await getCollection("documentsEn");
+  return documents.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const entry = Astro.props.entry as unknown as CollectionEntry<"documents">;
+---
+
+<DocumentPage entry={entry} locale="en" />

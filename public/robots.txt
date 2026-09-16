@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://france-cleantech-industries.com/sitemap-index.xml

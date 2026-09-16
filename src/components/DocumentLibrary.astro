@@ -1,0 +1,344 @@
+---
+import type { CollectionEntry } from "astro:content";
+import {
+  documentFiltersByLocale,
+  type Locale,
+} from "../lib/i18n";
+import { withBase } from "../lib/paths";
+import "../styles/document-library.css";
+
+interface Props {
+  documents: (
+    | CollectionEntry<"documents">
+    | CollectionEntry<"documentsEn">
+  )[];
+  initial?: string;
+  locale?: Locale;
+}
+
+const { documents, initial = "", locale = "fr" } = Astro.props;
+const documentFilters = documentFiltersByLocale[locale];
+const categoryLabels: Record<string, string> =
+  locale === "fr"
+    ? { Annonces: "Annonces", Communiqué: "Communiqués", Études: "Études" }
+    : { Annonces: "Announcements", Communiqué: "Press releases", Études: "Studies" };
+const copy = {
+  fr: {
+    searchLabel: "Rechercher dans la bibliothèque", searchPlaceholder: "Rechercher…", search: "Rechercher", reset: "Réinitialiser", filter: "Filtrer par catégorie", show: "Afficher", all: "Tous", documents: "documents", download: "Télécharger la sélection", selectVisible: "Sélectionner les documents visibles", title: "Titre", summary: "Résumé", categories: "Catégories", link: "Lien", select: "Sélectionner", open: "Ouvrir", pagination: "Pagination des documents", display: "Affichage de", to: "à", of: "sur", document: "document", noResults: "Aucun document trouvé", page: "Page", currentPage: "page actuelle", previous: "Précédent", next: "Suivant",
+  },
+  en: {
+    searchLabel: "Search the library", searchPlaceholder: "Search…", search: "Search", reset: "Reset", filter: "Filter by category", show: "Show", all: "All", documents: "documents", download: "Download selected", selectVisible: "Select visible documents", title: "Title", summary: "Summary", categories: "Categories", link: "Link", select: "Select", open: "Open", pagination: "Document pagination", display: "Showing", to: "to", of: "of", document: "document", noResults: "No documents found", page: "Page", currentPage: "current page", previous: "Previous", next: "Next",
+  },
+} as const;
+const t = copy[locale];
+---
+
+<section
+  class="document-library"
+  data-document-library
+  data-locale={locale}
+  data-copy-download={t.download}
+  data-copy-display={t.display}
+  data-copy-to={t.to}
+  data-copy-of={t.of}
+  data-copy-document={t.document}
+  data-copy-documents={t.documents}
+  data-copy-empty={t.noResults}
+  data-copy-page={t.page}
+  data-copy-current={t.currentPage}
+  data-copy-previous={t.previous}
+  data-copy-next={t.next}
+>
+  <form class="document-library__search" data-doc-search>
+    <label for="doc-library-query">{t.searchLabel}</label>
+    <div>
+      <input
+        id="doc-library-query"
+        type="search"
+        name="s"
+        placeholder={t.searchPlaceholder}
+        value={initial}
+      />
+      <button type="submit">{t.search}</button>
+      <button type="reset">{t.reset}</button>
+    </div>
+  </form>
+
+  <div class="document-library__filters" data-doc-filters role="group" aria-label={t.filter}>
+    {
+      documentFilters.map((filter, index) => (
+        <button
+          type="button"
+          data-filter={filter.id}
+          aria-pressed={index === 0 ? "true" : "false"}
+        >
+          {filter.label}
+        </button>
+      ))
+    }
+  </div>
+
+  <div class="document-library__toolbar">
+    <label>
+      {t.show}
+      <select data-page-size>
+        <option value="10">10</option>
+        <option value="25">25</option>
+        <option value="50">50</option>
+        <option value="100">100</option>
+        <option value="all">{t.all}</option>
+      </select>
+      {t.documents}
+    </label>
+    <button type="button" data-download-selected disabled>
+      {t.download}
+    </button>
+  </div>
+
+  <div class="document-library__table-wrap">
+    <table data-doc-table>
+      <thead>
+        <tr>
+          <th class="document-library__select">
+            <input type="checkbox" data-select-visible aria-label={t.selectVisible} />
+          </th>
+          <th data-sort-header="title" aria-sort="ascending"><button type="button" data-sort="title">{t.title} <span aria-hidden="true">↕</span></button></th>
+          <th data-sort-header="summary"><button type="button" data-sort="summary">{t.summary} <span aria-hidden="true">↕</span></button></th>
+          <th data-sort-header="category"><button type="button" data-sort="category">{t.categories} <span aria-hidden="true">↕</span></button></th>
+          <th>{t.link}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          documents.map((document) => (
+            <tr
+              data-title={document.data.title.toLocaleLowerCase(locale)}
+              data-summary={document.data.summary.toLocaleLowerCase(locale)}
+              data-search={`${document.data.title} ${document.data.summary} ${document.data.category}`.toLocaleLowerCase(locale)}
+              data-category={document.data.category}
+            >
+              <td class="document-library__select" data-label={t.select}>
+                <input
+                  type="checkbox"
+                  data-select-document
+                  data-file={withBase(document.data.file)}
+                  aria-label={`${t.select} ${document.data.title}`}
+                />
+              </td>
+              <td data-label={t.title}>{document.data.title}</td>
+              <td data-label={t.summary}>{document.data.summary}</td>
+              <td data-label={t.categories}>{categoryLabels[document.data.category] ?? document.data.category}</td>
+              <td data-label={t.link}>
+                <a href={`${withBase(locale === "fr" ? `/document/${document.id}/` : `/en/document/${document.id}/`)}#lecture`}>{t.open}</a>
+              </td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <footer class="document-library__footer">
+    <p data-result-count aria-live="polite"></p>
+    <nav data-pagination aria-label={t.pagination}></nav>
+  </footer>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-document-library]").forEach((library) => {
+    const search = library.querySelector<HTMLFormElement>("[data-doc-search]");
+    const queryInput = search?.elements.namedItem("s") as HTMLInputElement | null;
+    const filters = library.querySelector<HTMLElement>("[data-doc-filters]");
+    const tableBody = library.querySelector<HTMLTableSectionElement>("tbody");
+    const rows = Array.from(library.querySelectorAll<HTMLTableRowElement>("tbody tr"));
+    const pageSizeSelect = library.querySelector<HTMLSelectElement>("[data-page-size]");
+    const count = library.querySelector<HTMLElement>("[data-result-count]");
+    const pagination = library.querySelector<HTMLElement>("[data-pagination]");
+    const sortHeaders = library.querySelectorAll<HTMLTableCellElement>("[data-sort-header]");
+    const selectVisible = library.querySelector<HTMLInputElement>("[data-select-visible]");
+    const downloadSelected = library.querySelector<HTMLButtonElement>("[data-download-selected]");
+    const locale = library.dataset.locale === "en" ? "en" : "fr";
+    const copy = {
+      download: library.dataset.copyDownload ?? "Download selected",
+      display: library.dataset.copyDisplay ?? "Showing",
+      to: library.dataset.copyTo ?? "to",
+      of: library.dataset.copyOf ?? "of",
+      document: library.dataset.copyDocument ?? "document",
+      documents: library.dataset.copyDocuments ?? "documents",
+      empty: library.dataset.copyEmpty ?? "No documents found",
+      page: library.dataset.copyPage ?? "Page",
+      current: library.dataset.copyCurrent ?? "current page",
+      previous: library.dataset.copyPrevious ?? "Previous",
+      next: library.dataset.copyNext ?? "Next",
+    };
+    const urlQuery = new URLSearchParams(window.location.search).get("s")?.trim() ?? "";
+    if (queryInput && urlQuery && !queryInput.value) queryInput.value = urlQuery;
+    let query = queryInput?.value.trim().toLocaleLowerCase(locale) ?? "";
+    let category = "all";
+    let page = 1;
+    let pageSize: number | "all" = 10;
+    let sortKey: "title" | "summary" | "category" = "title";
+    let sortDirection: 1 | -1 = 1;
+
+    const matches = (row: HTMLTableRowElement) => {
+      const haystack = row.dataset.search ?? "";
+      return (!query || haystack.includes(query)) &&
+        (category === "all" || row.dataset.category === category);
+    };
+
+    const updateSelection = () => {
+      const selected = library.querySelectorAll<HTMLInputElement>("[data-select-document]:checked");
+      if (downloadSelected) {
+        downloadSelected.disabled = selected.length === 0;
+        downloadSelected.textContent = selected.length
+          ? `${copy.download} (${selected.length})`
+          : copy.download;
+      }
+    };
+
+    const render = (focusPage?: number) => {
+      const filtered = rows.filter(matches).sort((a, b) => {
+        const left = a.dataset[sortKey] ?? a.dataset.category ?? "";
+        const right = b.dataset[sortKey] ?? b.dataset.category ?? "";
+        return left.localeCompare(right, locale) * sortDirection;
+      });
+      filtered.forEach((row) => tableBody?.append(row));
+      rows.filter((row) => !filtered.includes(row)).forEach((row) => tableBody?.append(row));
+
+      const totalPages = pageSize === "all" ? 1 : Math.max(1, Math.ceil(filtered.length / pageSize));
+      page = Math.min(page, totalPages);
+      const start = pageSize === "all" ? 0 : (page - 1) * pageSize;
+      const end = pageSize === "all" ? filtered.length : start + pageSize;
+      rows.forEach((row) => {
+        const index = filtered.indexOf(row);
+        row.hidden = index === -1 || index < start || index >= end;
+      });
+
+      if (count) {
+        count.textContent = filtered.length
+          ? `${copy.display} ${start + 1} ${copy.to} ${Math.min(end, filtered.length)} ${copy.of} ${filtered.length} ${filtered.length === 1 ? copy.document : copy.documents}`
+          : copy.empty;
+      }
+
+      if (pagination) {
+        pagination.replaceChildren();
+        const makeButton = (label: string, target: number, current = false) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.textContent = label;
+          button.dataset.pageTarget = String(target);
+          button.disabled = target < 1 || target > totalPages;
+          if (/^\d+$/.test(label)) {
+            button.setAttribute(
+              "aria-label",
+              current ? `${copy.page} ${label}, ${copy.current}` : `${copy.page} ${label}`,
+            );
+          }
+          if (current) button.setAttribute("aria-current", "page");
+          button.addEventListener("click", () => {
+            page = target;
+            render(target);
+          });
+          return button;
+        };
+        pagination.append(makeButton(copy.previous, page - 1));
+        for (let index = 1; index <= totalPages; index += 1) {
+          pagination.append(makeButton(String(index), index, index === page));
+        }
+        pagination.append(makeButton(copy.next, page + 1));
+        if (focusPage !== undefined) {
+          pagination
+            .querySelector<HTMLButtonElement>(`button[data-page-target="${focusPage}"][aria-current="page"]`)
+            ?.focus();
+        }
+      }
+
+      sortHeaders.forEach((header) => {
+        const active = header.dataset.sortHeader === sortKey;
+        if (active) {
+          header.setAttribute("aria-sort", sortDirection === 1 ? "ascending" : "descending");
+        } else {
+          header.removeAttribute("aria-sort");
+        }
+      });
+
+      if (selectVisible) selectVisible.checked = false;
+      updateSelection();
+    };
+
+    search?.addEventListener("submit", (event) => {
+      event.preventDefault();
+      query = queryInput?.value.trim().toLocaleLowerCase(locale) ?? "";
+      page = 1;
+      render();
+    });
+
+    queryInput?.addEventListener("input", () => {
+      query = queryInput.value.trim().toLocaleLowerCase(locale);
+      page = 1;
+      render();
+    });
+
+    search?.addEventListener("reset", () => {
+      window.setTimeout(() => {
+        query = "";
+        category = "all";
+        page = 1;
+        filters?.querySelectorAll("button").forEach((button, index) =>
+          button.setAttribute("aria-pressed", String(index === 0)),
+        );
+        render();
+      });
+    });
+
+    filters?.addEventListener("click", (event) => {
+      const button = (event.target as HTMLElement).closest<HTMLButtonElement>("button[data-filter]");
+      if (!button) return;
+      category = button.dataset.filter ?? "all";
+      page = 1;
+      filters.querySelectorAll("button").forEach((item) =>
+        item.setAttribute("aria-pressed", String(item === button)),
+      );
+      render();
+    });
+
+    library.querySelectorAll<HTMLButtonElement>("[data-sort]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const next = button.dataset.sort as typeof sortKey;
+        sortDirection = sortKey === next ? (sortDirection === 1 ? -1 : 1) : 1;
+        sortKey = next;
+        page = 1;
+        render();
+      });
+    });
+
+    pageSizeSelect?.addEventListener("change", () => {
+      pageSize = pageSizeSelect.value === "all" ? "all" : Number(pageSizeSelect.value);
+      page = 1;
+      render();
+    });
+
+    selectVisible?.addEventListener("change", () => {
+      rows.filter((row) => !row.hidden).forEach((row) => {
+        const checkbox = row.querySelector<HTMLInputElement>("[data-select-document]");
+        if (checkbox) checkbox.checked = selectVisible.checked;
+      });
+      updateSelection();
+    });
+
+    library.addEventListener("change", (event) => {
+      if ((event.target as HTMLElement).matches("[data-select-document]")) updateSelection();
+    });
+
+    downloadSelected?.addEventListener("click", () => {
+      library.querySelectorAll<HTMLInputElement>("[data-select-document]:checked").forEach((checkbox, index) => {
+        const link = document.createElement("a");
+        link.href = checkbox.dataset.file ?? "";
+        link.download = "";
+        window.setTimeout(() => link.click(), index * 180);
+      });
+    });
+
+    render();
+  });
+</script>

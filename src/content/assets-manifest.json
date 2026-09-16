@@ -1,0 +1,542 @@
+[
+  {
+    "path": "public/documents/2-an-de-FCI.pdf",
+    "bytes": 4468883,
+    "sha256": "8f40c56f60c94fcd61dd1aaf6c5e7b4dfe883d5d881f769f1b3c75e648c49dfd"
+  },
+  {
+    "path": "public/documents/2023_12_15_CP-FCI-Chaleur-fatale.pdf",
+    "bytes": 128486,
+    "sha256": "96996cf60a1c6c0c28d66ff9d193a12bdefb2b71a1cca55ed999b632afd1b2e2"
+  },
+  {
+    "path": "public/documents/2023_12_15_CP-FCI-Stockage-delectricite.pdf",
+    "bytes": 126805,
+    "sha256": "23b8466a0ca646f078f3633671a54cf6ad35e41e3ff07a37ecd0eacc2a149f50"
+  },
+  {
+    "path": "public/documents/2023_12_15_FCI-contribution-SFEC-chaleur-fatale.pdf",
+    "bytes": 182950,
+    "sha256": "81e8cf495438ed5da6e0682b46af0f55e8c4ea468f8be4216d061c83ee125278"
+  },
+  {
+    "path": "public/documents/2023_12_15_FCI-contribution-SFEC-stockage-delectrictie.pdf",
+    "bytes": 156723,
+    "sha256": "18eee32419a192155effa79d6274ce9476ba8a24e01628f1c44e5257953279cd"
+  },
+  {
+    "path": "public/documents/23_04_19_CP-CREATION-DE-LASSOCIATION-FRANCE-CLEANTECH-INDUSTRIES.pdf",
+    "bytes": 691321,
+    "sha256": "d1263eaf3d37954d1920f81c3df3328a30544573ea1a7189eed70ecb3bbd9979"
+  },
+  {
+    "path": "public/documents/Communique-FCI-1-an-de-FCI-1.pdf",
+    "bytes": 231497,
+    "sha256": "5dcd7d5e808f265195ede260495471aaf4b153ba8a63e51893831a85e2d203c0"
+  },
+  {
+    "path": "public/documents/Etude-FCI-Dynamiques-de-marche-et-de-financement-des-Cleantech-en-France.pdf",
+    "bytes": 1254513,
+    "sha256": "d2033c50d5c8e194c15227e01d8d9332924c243ddfad14d056ad0047aadc308a"
+  },
+  {
+    "path": "public/documents/Nouvelle-Annee-2024_le-mot-du-President.pdf",
+    "bytes": 174476,
+    "sha256": "2c4404e2d97b87d1d6af085576343f075504d043e230a69cb103ed2fb1d99f22"
+  },
+  {
+    "path": "public/documents/Nouvelle-Presidence-FCI_11_12_24.pdf",
+    "bytes": 265489,
+    "sha256": "fbc693026abe9f47be8b639109ca0c309712aae992f460552c7330f051515472"
+  },
+  {
+    "path": "public/documents/qu-est-ce-qui-bloque-le-developpement-des-cleantec.pdf",
+    "bytes": 35941332,
+    "sha256": "3344f3dcae3a1737808e6d259084dc75739263a298ee4d90561ba95c48ca93fd"
+  },
+  {
+    "path": "public/images/articles/cee.png",
+    "bytes": 97613,
+    "sha256": "2efdd7110975bbcd0b17085c4bf757013ef4d839c2eab9b3447fc09142b5d410"
+  },
+  {
+    "path": "public/images/articles/enertime-stolect-1.jpeg",
+    "bytes": 474396,
+    "sha256": "bc5015418be0dbddb75a254f7363e8381f1f2b2e5cb01f2253095586c3c2443b"
+  },
+  {
+    "path": "public/images/articles/enertime-stolect-2.jpeg",
+    "bytes": 104013,
+    "sha256": "f6d886058f92ae7ad2777905a111051ad288b06bce284c3a3d7fe90b98c944c4"
+  },
+  {
+    "path": "public/images/articles/enertime-stolect-3.jpeg",
+    "bytes": 110372,
+    "sha256": "c0d63aec6133a80cbad5b7871b20a0f2f878cd402692ef1fc705094e7f122fb6"
+  },
+  {
+    "path": "public/images/articles/enertime-stolect-4.jpeg",
+    "bytes": 91374,
+    "sha256": "c301b537aae4f37cc588fb33c0f05435b16329a1a1f658b08d8b48658a71a98a"
+  },
+  {
+    "path": "public/images/articles/enertime-stolect.png",
+    "bytes": 113407,
+    "sha256": "a27456316278226300046d523a19ef1e48fcca0efc86d477198e273f2c9168dd"
+  },
+  {
+    "path": "public/images/articles/forum-171224.jpg",
+    "bytes": 411541,
+    "sha256": "c9feb711711373c8ead38f79d8917b9abf064a5b149857aa6484ff1dfa1c7e09"
+  },
+  {
+    "path": "public/images/articles/forum-171266.jpg",
+    "bytes": 125712,
+    "sha256": "c0f65bda520b0566361567e12d60d8a1d7da01c6d30a4763dc6933004b83ea52"
+  },
+  {
+    "path": "public/images/articles/forum-capture.png",
+    "bytes": 137996,
+    "sha256": "1614557f14d4a25446f15c3f20819eb6fa34464425e878b0910bccb35fb1a5cc"
+  },
+  {
+    "path": "public/images/articles/forum-design-1.jpg",
+    "bytes": 242475,
+    "sha256": "478cb8ccb1bbc84f70c137b7aa6b6364e22944e0b300e520693d840f6518b1c4"
+  },
+  {
+    "path": "public/images/articles/forum-design-2.jpg",
+    "bytes": 325509,
+    "sha256": "1f7b10f15a2962aba480c847932eeb4c479c055cf79151f8e77fe181e3639a7e"
+  },
+  {
+    "path": "public/images/articles/forum-pexe.png",
+    "bytes": 125308,
+    "sha256": "325165423f249a243e59ef241e7489d8a17ebabc9730166c188cb505202de9bc"
+  },
+  {
+    "path": "public/images/articles/forum-phd.jpeg",
+    "bytes": 570367,
+    "sha256": "bb1fca41fb1818fc620f58e9f4ef8e4e21459bac60bf5060ef87328b56080979"
+  },
+  {
+    "path": "public/images/articles/forum-wkce.jpeg",
+    "bytes": 382670,
+    "sha256": "d989b3063c17fdf6c2ef14a413344ad230cf65c130970dc6d9381e98f8a1d957"
+  },
+  {
+    "path": "public/images/articles/nouveau-site.png",
+    "bytes": 233591,
+    "sha256": "6fef3d02a06d2419e117a875e253973e19308b3d54bb7e6e2704f6077792cd17"
+  },
+  {
+    "path": "public/images/badge-energie-verte.png",
+    "bytes": 215,
+    "sha256": "5dda7d959f4568b8d347b10ca03734a682294bf2025322e1c10802ae448f47c9"
+  },
+  {
+    "path": "public/images/etude-bd.png",
+    "bytes": 2646024,
+    "sha256": "7fdf71341cfe488aec540934dc6ae707d720eeaf2317117a6d0449328f84affe"
+  },
+  {
+    "path": "public/images/etude-cover.png",
+    "bytes": 172220,
+    "sha256": "00b9263065615d7c55dd0fdb11ae08a365dc8358015d73cf6328b56a320cc725"
+  },
+  {
+    "path": "public/images/etude/ar-18.png",
+    "bytes": 611,
+    "sha256": "d4fae2b3e840a3e6436f8acee4206aa5bf8a280e924ce72b9b1e0fcb8ed4b525"
+  },
+  {
+    "path": "public/images/etude/ar-23.png",
+    "bytes": 283,
+    "sha256": "4ff714ac8bc8a6f0abf0a37f223e60f4f7663cb8172945ddc85edcabd3afd510"
+  },
+  {
+    "path": "public/images/etude/ar-3.png",
+    "bytes": 886,
+    "sha256": "e9df696dfea42c3a1701aeeaf6d7cf7b1788bd26054e3e0a0c8b773721a5a979"
+  },
+  {
+    "path": "public/images/etude/banner-cta.png",
+    "bytes": 162696,
+    "sha256": "c77a045fb8084b6f56ba753f3ede6eca9ffcbb1177ab070d19fa61b895f084af"
+  },
+  {
+    "path": "public/images/etude/banner-wide.png",
+    "bytes": 330389,
+    "sha256": "4480f6d8c816106ed3a36832ca01bf8ca98f6c35aa9aa17e1017d8600c0f1347"
+  },
+  {
+    "path": "public/images/etude/design-1-1.png",
+    "bytes": 317945,
+    "sha256": "becc5875c2057d8f89e7e971334fc3a7c35492dc85bdde63c6c0ab727d4c2be7"
+  },
+  {
+    "path": "public/images/etude/design-3.png",
+    "bytes": 167632,
+    "sha256": "b33813e60c3fa4a001f7a724bf5a4ea287c2700c26b4945e3aaf149fed3fbc5f"
+  },
+  {
+    "path": "public/images/etude/design-5.png",
+    "bytes": 188767,
+    "sha256": "4f4a23dfc9e4f2b16c170492ff671c2f81826243cc387d4fb1cb3c1b4b96bda1"
+  },
+  {
+    "path": "public/images/etude/design-8.png",
+    "bytes": 172220,
+    "sha256": "00b9263065615d7c55dd0fdb11ae08a365dc8358015d73cf6328b56a320cc725"
+  },
+  {
+    "path": "public/images/etude/illustration-07.png",
+    "bytes": 113077,
+    "sha256": "301651b7acf03896328cdff20e971ee66fd26e5ab486ac3261153127743e7825"
+  },
+  {
+    "path": "public/images/hero-industrie.jpg",
+    "bytes": 147753,
+    "sha256": "7b25d0dbdef51e578b91c3329de626537911139792c2dfdd43cf4ebfa1290f4a"
+  },
+  {
+    "path": "public/images/historical/design-49.png",
+    "bytes": 35112,
+    "sha256": "19b801ccb39fd4d0641ddff1a1c479e22aaf5d9f3793c320bf6a558251370afe"
+  },
+  {
+    "path": "public/images/historical/design-50.png",
+    "bytes": 26016,
+    "sha256": "0be90924b985382c3362c9d19e61f282463c3b237cd999933b01a20b780391cc"
+  },
+  {
+    "path": "public/images/historical/design-54.png",
+    "bytes": 37351,
+    "sha256": "87b530e8761ea65d2f599c1dc95b264363ef5333129e30625ef32ff32f2b70a5"
+  },
+  {
+    "path": "public/images/historical/design-59.png",
+    "bytes": 1442860,
+    "sha256": "e1d7624f393ec9ef20cc866e47721a6eb8611275225722415d7a03c5387b0ca8"
+  },
+  {
+    "path": "public/images/historical/image1.jpg",
+    "bytes": 67388,
+    "sha256": "3126eeaa0f05c6caeaf1bfa1df9dd2ad1644a50a5416edb35b778777b8f2f9a5"
+  },
+  {
+    "path": "public/images/historical/image2.jpg",
+    "bytes": 64607,
+    "sha256": "3dc9c088226de6a5f58fe42e30643fb114622a2a6840f4c6f067b8c9667be978"
+  },
+  {
+    "path": "public/images/historical/pexels-johannes-670.jpg",
+    "bytes": 83217,
+    "sha256": "81f4d270c6fceaa935b6aba835648196b32fb0cfc4a0d97a2e9f395a2b001b21"
+  },
+  {
+    "path": "public/images/historical/pexels-johannes.jpg",
+    "bytes": 312876,
+    "sha256": "15bd86288c786911867d975504b04c017ee7ad9a6f5bff9376485420bfb829c1"
+  },
+  {
+    "path": "public/images/historical/pexels-pixabay.jpg",
+    "bytes": 596356,
+    "sha256": "6b92c9c514d8604cd4ad2dc8e910306ea1f77c2ec03f55916b89de7777769051"
+  },
+  {
+    "path": "public/images/historical/watts-cover.png",
+    "bytes": 2646024,
+    "sha256": "7fdf71341cfe488aec540934dc6ae707d720eeaf2317117a6d0449328f84affe"
+  },
+  {
+    "path": "public/images/ico-fci.png",
+    "bytes": 2088,
+    "sha256": "4370d9f89d47eb96e8b102654e97810c4f9e6d222b67e165313404b02069dc8c"
+  },
+  {
+    "path": "public/images/industrie-echangeur.jpg",
+    "bytes": 64607,
+    "sha256": "3dc9c088226de6a5f58fe42e30643fb114622a2a6840f4c6f067b8c9667be978"
+  },
+  {
+    "path": "public/images/industrie-tuyauterie.jpg",
+    "bytes": 67388,
+    "sha256": "3126eeaa0f05c6caeaf1bfa1df9dd2ad1644a50a5416edb35b778777b8f2f9a5"
+  },
+  {
+    "path": "public/images/logo-fci.png",
+    "bytes": 4376,
+    "sha256": "ba62ec9c6ee0ffc92d9682feda83816f25363632a712e44a6027ccd969b4d86a"
+  },
+  {
+    "path": "public/images/logo-mark.png",
+    "bytes": 26737,
+    "sha256": "5cc84090d3272d67b4d6e7bc27c712b3da88c39e38a066a4204157b0dc816b73"
+  },
+  {
+    "path": "public/images/members/airthium-equipment.png",
+    "bytes": 820620,
+    "sha256": "da4e20594c1594f959d5b2b8388a53a1ead0f91e948f358cbcf1ab05c997cba2"
+  },
+  {
+    "path": "public/images/members/airthium.png",
+    "bytes": 67467,
+    "sha256": "cc448fd65cbc521fc4ba47327263bcf1d6e8d6d9d10025f1c8168531f63b2576"
+  },
+  {
+    "path": "public/images/members/ananke-keos-installation.png",
+    "bytes": 1292976,
+    "sha256": "3097317510d86595985e6779f6747124f7ae8ddb4469af508cfe835ae59a8390"
+  },
+  {
+    "path": "public/images/members/ananke.png",
+    "bytes": 21048,
+    "sha256": "3fb5d6e23eefa417822bc3fb5a2f6a36f7ee560de67a9b60715bfafc65d1b442"
+  },
+  {
+    "path": "public/images/members/cixten-process.png",
+    "bytes": 277053,
+    "sha256": "57759c53621278b38e91e65a2780bc96882333b1c30e593a1ecef40a601858b0"
+  },
+  {
+    "path": "public/images/members/cixten.png",
+    "bytes": 19537,
+    "sha256": "1442e8f080e8bdc703426043eeeb77c9dcad7c80b259de992c55b98bac7fd1bb"
+  },
+  {
+    "path": "public/images/members/eco-tech-ceram-installation.jpg",
+    "bytes": 138707,
+    "sha256": "e2b1538dffdb03e54d92fd4a2ab3cf4daa3d8f00efc8da8dc46192910ea909c2"
+  },
+  {
+    "path": "public/images/members/eco-tech-ceram.png",
+    "bytes": 14102,
+    "sha256": "de99f7760e8998ac5d6fa54ec5fcd83e42dc5f4df1ad7bad503348572d671f1b"
+  },
+  {
+    "path": "public/images/members/enertime-installation.jpg",
+    "bytes": 290424,
+    "sha256": "8b7fe1632bffbcabac322a5a0f4ceac3fddf880f5f20a3b64536bde96af253a0"
+  },
+  {
+    "path": "public/images/members/enertime-orc.png",
+    "bytes": 4249782,
+    "sha256": "516a7ed02b7029b6f4a0a36394782749d26e0efc24124ef34bc7872e670ea181"
+  },
+  {
+    "path": "public/images/members/enertime-processes.png",
+    "bytes": 89188,
+    "sha256": "703e08ff39d50df905f8f2b645d71986831a0fcf52cc7cb45c3e50d306f3fa82"
+  },
+  {
+    "path": "public/images/members/enertime-products.png",
+    "bytes": 894418,
+    "sha256": "b8628dcc5b3b6854826e74aecd91acd621086cf9faa26329aa591d8bd02d7ac1"
+  },
+  {
+    "path": "public/images/members/enertime-sites.png",
+    "bytes": 811324,
+    "sha256": "d84434d479e20d74a7cc3fdd42d7bfa603eaa34f26c7f212a12d61670ac0a41a"
+  },
+  {
+    "path": "public/images/members/enertime.png",
+    "bytes": 14626,
+    "sha256": "c7a8b4bcb14cfe8abdb4377983546070b86b483bc32e006bb45ce0be4303c988"
+  },
+  {
+    "path": "public/images/members/enogia-logo.png",
+    "bytes": 7734,
+    "sha256": "353d4a8a9bb8a9643d52186a703a1847169a5549d163060f894446652bae03f8"
+  },
+  {
+    "path": "public/images/members/enogia-openorc.png",
+    "bytes": 1100381,
+    "sha256": "5a4a3b9db42ec7f93a17a479a93f7ac762664af4b275479aafc3c8227d717e20"
+  },
+  {
+    "path": "public/images/members/entent-process.png",
+    "bytes": 424569,
+    "sha256": "4e678af6424b7df4b82f412f9a148d91eb5856d7ff497601a335a474214f6dd4"
+  },
+  {
+    "path": "public/images/members/entent-pulse-machine.png",
+    "bytes": 1976303,
+    "sha256": "b8c7bfac747f45150e1bcc1037fd9373c7c4fbff107f7cdf8450c8d7568d3e43"
+  },
+  {
+    "path": "public/images/members/entent.png",
+    "bytes": 10151,
+    "sha256": "bf9e485f6ee99917d78bc871a28e8e6a074b76a9a9ea9ebaa23f6f2aa48e141b"
+  },
+  {
+    "path": "public/images/members/equium-system.png",
+    "bytes": 416899,
+    "sha256": "6377d004f54de789004e63f0b0a6a611ac9d1e40002e2df5081c7339235bd6e2"
+  },
+  {
+    "path": "public/images/members/equium.png",
+    "bytes": 20995,
+    "sha256": "76784c0437b133c0dbdabef1fc7996f1712df1d489bf78f7f903e0c924dca2d4"
+  },
+  {
+    "path": "public/images/members/exora_energy_logo.jpeg",
+    "bytes": 5230,
+    "sha256": "e29f45faf691b4140dbedfa744c8b809cabfff1779367a4187298f1fe8f75fd8"
+  },
+  {
+    "path": "public/images/members/exora-cooling.jpeg",
+    "bytes": 18910,
+    "sha256": "0ad16a98aa24980712bbb6afa3e5c4585b461a007fa87b490a54f8399f0b7d3a"
+  },
+  {
+    "path": "public/images/members/extrajool-machine.png",
+    "bytes": 774525,
+    "sha256": "e28512b4c8f788f213ada03a1eef9cefc50a2fa3b52028cfc5f23883427cea4c"
+  },
+  {
+    "path": "public/images/members/extrajool.png",
+    "bytes": 8987,
+    "sha256": "1504851c3cbf01167da18927fa7250d25335402b1046963e7e910d5f7b400882"
+  },
+  {
+    "path": "public/images/members/fenix-energy.jpeg",
+    "bytes": 7500,
+    "sha256": "5b8313923ca53969dcb33e8471fba8537408484e9027260c9f397940929267fb"
+  },
+  {
+    "path": "public/images/members/heatlift-logo.png",
+    "bytes": 14027,
+    "sha256": "42541aacfbe24e784fc90617c582d1c78271c42637d77a503b57b261c8be77de"
+  },
+  {
+    "path": "public/images/members/heatlift-machine.jpg",
+    "bytes": 128658,
+    "sha256": "4c3abed2acce47bfe1be215a8dee19030996d0d3a73a5716bc75fdbb2397ca4c"
+  },
+  {
+    "path": "public/images/members/hevatech-turbosol-process.jpg",
+    "bytes": 86867,
+    "sha256": "75ddd6febd29a77a4da00e4ce04e1b4eec10f0c06588086949c94ce41ba26ed5"
+  },
+  {
+    "path": "public/images/members/hevatech.png",
+    "bytes": 13085,
+    "sha256": "98cc2b2332940587d1212e19034036741be0f5eefc437bfdb07a976185a10b4f"
+  },
+  {
+    "path": "public/images/members/packgy-process-comparison.png",
+    "bytes": 129716,
+    "sha256": "9f2577e7595b8a3bedf0dc225657b06ffcf518d0f80a059fde732def9e45e5f8"
+  },
+  {
+    "path": "public/images/members/packgy.png",
+    "bytes": 10569,
+    "sha256": "644f74e28ead23b7a34a4c22f403ca30b958bc706c849a39e4a7fd1915bb1823"
+  },
+  {
+    "path": "public/images/members/propellane.png",
+    "bytes": 9295,
+    "sha256": "f230027b4b42dd4c3d674939c97aa213ad486bd975a2a4b74aeb31ef6c1c93d4"
+  },
+  {
+    "path": "public/images/members/sarus-machine.png",
+    "bytes": 411562,
+    "sha256": "58831c4508fcc70fb3534f09b011fe063b3fa8b6be4cb1ab007e30c1db8afd8c"
+  },
+  {
+    "path": "public/images/members/sarus.png",
+    "bytes": 10004,
+    "sha256": "7f26d8ad3aba868b656868b083c2f22130ded730bacafe1dab66ec78ec24a1f2"
+  },
+  {
+    "path": "public/images/members/savoie-process-ecoficient-mark.webp",
+    "bytes": 22344,
+    "sha256": "34eda2da9a3fb30390a481810defab90cb25d392fd0ae816f17f867096eea86c"
+  },
+  {
+    "path": "public/images/members/savoie-process-ecoficient-render.webp",
+    "bytes": 700824,
+    "sha256": "dc5959dcfe3393dc3252db6e16e09bad299e2f5dd39d90a71c2a80fa7f73c249"
+  },
+  {
+    "path": "public/images/members/savoie-process-ecoficient-unit.jpg",
+    "bytes": 630442,
+    "sha256": "298b12f95c8eca00e2c01c958560c49b8c362922c359dfb8978d312ea0149192"
+  },
+  {
+    "path": "public/images/members/savoie-process-logo.png",
+    "bytes": 31478,
+    "sha256": "478392f434ec3ccedf223ab4e0086d72dac3b1b6de26a875d01dbb1d61301463"
+  },
+  {
+    "path": "public/images/members/stolect-storage-plant.jpg",
+    "bytes": 97068,
+    "sha256": "bcee398343723616a185ccf1e37fa5d1f3f6723a53d4d6d66bc0eb107a95c906"
+  },
+  {
+    "path": "public/images/members/stolect.png",
+    "bytes": 10745,
+    "sha256": "e0eb3c5be46418eacb135680e05250b9d2b225d8b9ac3b4d7c374d083f306120"
+  },
+  {
+    "path": "public/images/members/sylfen-logo.png",
+    "bytes": 3406,
+    "sha256": "60f92eb0ede1380f76d8b917903edc907cbfdc3617c734c10dbf56938bbfcf0b"
+  },
+  {
+    "path": "public/images/members/sylfen-smart-energy-hub.jpg",
+    "bytes": 23178,
+    "sha256": "84402f4e17880d13ee5f21e868b27f6587ab34418eaac2653f8f079aa8fd34eb"
+  },
+  {
+    "path": "public/images/members/terrao-module.jpg",
+    "bytes": 88525,
+    "sha256": "b7eaf29d5f8032a253a2e868fee8900ffc0ed3ba6467625cdbb0efa2903b5153"
+  },
+  {
+    "path": "public/images/members/terrao.png",
+    "bytes": 6933,
+    "sha256": "2fd928a0e6b5155089f56187a9608171650502dd7f0dc3db815653e83a61fb1b"
+  },
+  {
+    "path": "public/images/members/tmw-ecostill-installations.png",
+    "bytes": 884003,
+    "sha256": "2043f65bc97988a460fe2526d16aae639652c38fab3ff49db3e11e0b1dbbe15d"
+  },
+  {
+    "path": "public/images/members/tmw-logo.png",
+    "bytes": 51272,
+    "sha256": "6b5ad9406c9374c4765a12bac2f847cfe17867a357318fc66b95c10e4177e5bc"
+  },
+  {
+    "path": "public/images/portraits/anael.jpg",
+    "bytes": 22911,
+    "sha256": "4f3956e3ee4bc6425f346f20bf73ab394a992535698094176f5aecbfe24bf85d"
+  },
+  {
+    "path": "public/images/portraits/antoine.png",
+    "bytes": 243081,
+    "sha256": "8d9c5fdc18965f029ac7cdc77b3d3d0a45ee4db3e2ed91056d95ec96168f7305"
+  },
+  {
+    "path": "public/images/portraits/eric.jpg",
+    "bytes": 41121,
+    "sha256": "e38545fb0cf8d2e2859b186d46de339975edcfab28cf0f6f0d55a9ecd91f0815"
+  },
+  {
+    "path": "public/images/portraits/frederic.jpg",
+    "bytes": 69335,
+    "sha256": "891a5c6daa73a84cf5e012aa4453707ccdf55c44a53dbdd432fd8cf0eb574889"
+  },
+  {
+    "path": "public/images/portraits/guillaume.jpg",
+    "bytes": 117807,
+    "sha256": "8096453381e3b17059ce29b70e8a42f84a536d8f910129f1b41d082e5eabe848"
+  },
+  {
+    "path": "public/images/portraits/jouad.jpg",
+    "bytes": 18340,
+    "sha256": "e34d8fca614d6be89f161ffd8fd2ff2e6ef49f15b0c61dc6bb011d5c4718076a"
+  }
+]

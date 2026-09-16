@@ -1,0 +1,542 @@
+---
+import Base from "../layouts/Base.astro";
+import { localImage } from "../lib/assets";
+import { withBase } from "../lib/paths";
+import { localizePath, type Locale } from "../lib/i18n";
+import "../styles/study-page.css";
+
+interface Props {
+  locale?: Locale;
+}
+
+const locale: Locale = Astro.props.locale ?? "fr";
+const design8 = localImage("/images/etude/design-8.png", "/images/etude-cover.png");
+const ar18 = localImage("/images/etude/ar-18.png");
+const ar23 = localImage("/images/etude/ar-23.png");
+const ar3 = localImage("/images/etude/ar-3.png");
+const design3 = localImage("/images/etude/design-3.png");
+const watts = localImage("/images/historical/watts-cover.png", "/images/etude-bd.png");
+
+const studyPdf = withBase(
+  "/documents/Etude-FCI-Dynamiques-de-marche-et-de-financement-des-Cleantech-en-France.pdf",
+);
+const comicPdf = withBase(
+  "/documents/qu-est-ce-qui-bloque-le-developpement-des-cleantec.pdf",
+);
+const copy = {
+  fr: {
+    title: "Étude — Financement des cleantechs industrielles françaises",
+    description: "Freins et solutions pour financer les cleantechs industrielles françaises.",
+    kicker: "Étude FCI · 2024",
+    heroTitle: "Freins et solutions pour financer les cleantechs industrielles françaises",
+    heroLead: "Une analyse de terrain pour comprendre le passage du prototype à l’industrialisation et identifier les financements réellement adaptés.",
+    download: "Télécharger l’étude PDF",
+    pdfNote: "",
+    factsLabel: "L’étude en chiffres",
+    facts: ["pages", "entretiens", "entreprises analysées", "fonds interrogés"],
+    coverAlt: "Couverture de l’étude sur le financement des cleantechs industrielles",
+    tocLabel: "Sommaire de l’étude",
+    inStudy: "Dans l’étude",
+    toc: ["L’enjeu", "Méthodologie", "Obstacles", "Financements", "BD"],
+    issue: "L’enjeu",
+    why: "Pourquoi cette étude ?",
+    reasons: [
+      ["Accès au financement complexe", "Les mécanismes de financement sont longs et exigeants, rendant difficile l’obtention des ressources nécessaires."],
+      ["Délai de retour sur investissement long", "Les projets industriels nécessitent des capitaux importants avec une rentabilité différée, ce qui dissuade certains investisseurs."],
+      ["Difficulté à industrialiser les innovations", "Passer du prototype à la production à grande échelle représente un défi en raison des coûts et des infrastructures nécessaires."],
+    ],
+    visualAlt: "France Cleantech Industries, étude du financement des cleantechs",
+    reportLabel: "Dans le rapport",
+    reportTitle: "Des constats documentés et des leviers d’action",
+    reportPoints: ["Une vision claire des freins et opportunités du secteur", "Des données exclusives issues des acteurs de terrain", "Des recommandations actionnables pour optimiser vos financements et votre développement industriel"],
+    support: "Besoin d’un accompagnement personnalisé ?",
+    sectorTitle: "Un secteur sous pression",
+    sectorIntro: "Cette étude approfondie réalisée entre mars et juillet 2024 met en lumière les défis auxquels sont confrontées les entreprises du secteur Cleantech en France.",
+    methodology: "Méthodologie et échantillon",
+    stats: [["18 entretiens", "menés auprès d’acteurs clés du secteur"], ["41 entreprises", "analysées"], ["6 fonds d’investissement", "interrogés"]],
+    objective: "L’objectif est de comprendre les difficultés financières, technologiques et structurelles qui freinent le développement des TPE et PME Cleantech.",
+    alarming: "Des constats alarmants",
+    tension: "L’étude met en évidence un secteur en tension, notamment en raison de :",
+    alarms: ["L’accès difficile aux financements", "Les coûts élevés de l’industrialisation", "La difficulté à nouer des partenariats stratégiques"],
+    fieldAnalysis: "Une analyse issue du terrain",
+    fieldOne: "Ce travail a été réalisé avec la participation de 13 TPE-PME Cleantech, membres du réseau France Cleantech Industries, qui partagent leurs expériences et leurs attentes pour l’avenir.",
+    fieldTwo: "Cette étude apporte une vision claire des obstacles actuels et des leviers possibles pour assurer la pérennité et la croissance des entreprises du secteur.",
+    views: "Trois regards du terrain",
+    quotes: [
+      ["Il est primordial de comprendre que réindustrialiser un pays passe nécessairement par le développement de PME spécialisées dans la construction de machines. La simple construction d’usines à grande échelle ne suffit pas.", "Gilles David, PDG d’Enertime"],
+      ["Les investisseurs privés préfèrent attendre qu’une PME industrielle innovante atteigne une taille critique avant d’investir des sommes importantes. Cela freine le passage à l’échelle des innovations.", "Un entrepreneur du secteur Cleantech"],
+      ["La culture d’investissement dans des projets d’infrastructure à haute intensité capitalistique est pratiquement inexistante en France.", "Un entrepreneur et investisseur spécialisé"],
+    ],
+    browseQuotes: "Parcourir les témoignages",
+    previousQuote: "Témoignage précédent",
+    chooseQuote: "Choisir un témoignage",
+    showQuote: "Afficher le témoignage",
+    nextQuote: "Témoignage suivant",
+    obstaclesKicker: "Les cleantechs industrielles en France",
+    obstaclesTitle: "Obstacles majeurs",
+    challengesTitle: "Les défis du financement et du développement industriel",
+    challengesIntro: "Le développement de nouvelles technologies et de solutions industrielles innovantes se heurte à plusieurs obstacles financiers et structurels.",
+    challenges: [
+      ["Accès aux financements longs et complexes", "Lever des fonds pour des projets industriels demande du temps et des démarches administratives lourdes, avec des exigences financières souvent élevées."],
+      ["Investissements en infrastructure et R&D élevés", "Le besoin en capital pour la recherche, le développement et les infrastructures adaptées constitue un frein important à la croissance industrielle."],
+      ["Capital-risque peu adapté à l’industrialisation", "Les cycles de développement plus longs et les rentabilités différées rendent les entreprises industrielles moins compatibles avec les modèles classiques du capital-risque."],
+      ["Difficultés à nouer des partenariats avec les grands groupes", "L’accès aux marchés et la collaboration avec de grands acteurs nécessitent souvent des connexions solides et des processus d’intégration longs."],
+    ],
+    finding: "Le constat",
+    financingTitle: "Des financements inadaptés",
+    financingIntro: "Le financement des entreprises Cleantech est un défi majeur. Les modèles d’investissement actuels ne sont pas toujours adaptés à leurs besoins spécifiques.",
+    financing: [
+      ["Un modèle VC axé sur le court terme", "Les fonds de capital-risque privilégient des cycles courts et des rendements rapides, alors que les Cleantech nécessitent un financement plus patient et structuré."],
+      ["Des étapes coûteuses et incontournables", "Avant d’atteindre le marché, les Cleantech doivent financer le prototypage, les certifications réglementaires et la mise à l’échelle industrielle."],
+      ["Un déséquilibre entre capital et croissance", "Le manque de financement adapté crée un écart critique entre les besoins en capital, la croissance et l’industrialisation, limitant impact et compétitivité."],
+    ],
+    financingConclusion: "Découvrez dans notre étude des stratégies et solutions pour lever ces freins et accélérer le développement des Cleantech !",
+    wattsAlt: "Couverture de l’étude FCI en bande dessinée avec Watts Else",
+    wattsKicker: "Partenariat avec Watts Else",
+    wattsTitle: "Découvrir notre étude en BD",
+    wattsQuestion: "Qu’est-ce qui bloque le développement des cleantechs industrielles ?",
+    wattsText: "Une lecture graphique et accessible des principaux freins au financement et au passage à l’échelle des cleantechs industrielles.",
+    wattsButton: "Découvrir l’étude en BD",
+    comicDownload: "Télécharger la BD en PDF",
+    finalKicker: "Un document de 60 pages de qualité qui fait un état de l’art et apporte une vraie valeur ajoutée pour le secteur",
+    finalTitle: "Téléchargez notre étude sur le potentiel de financement des innovations industrielles vertes en France",
+    contact: "Nous contacter",
+  },
+  en: {
+    title: "Study — Financing French Industrial Cleantech",
+    description: "Barriers and solutions for financing French industrial cleantech companies.",
+    kicker: "FCI study · 2024",
+    heroTitle: "Barriers and solutions for financing French industrial cleantech",
+    heroLead: "Field research examining the journey from prototype to industrial scale and the forms of finance that genuinely fit industrial innovation.",
+    download: "Download the study PDF",
+    pdfNote: "Original PDF available in French",
+    factsLabel: "The study in figures",
+    facts: ["pages", "interviews", "companies analysed", "funds interviewed"],
+    coverAlt: "Cover of the study on financing industrial cleantech",
+    tocLabel: "Study contents",
+    inStudy: "In the study",
+    toc: ["The issue", "Methodology", "Barriers", "Financing", "Comic"],
+    issue: "The issue",
+    why: "Why this study?",
+    reasons: [
+      ["Complex access to finance", "Funding mechanisms are lengthy and demanding, making it difficult to secure the resources industrial projects require."],
+      ["Long returns on investment", "Industrial projects require substantial capital and generate returns later, discouraging some investors."],
+      ["Difficulty industrialising innovation", "Moving from prototype to large-scale production requires costly infrastructure and creates a major scale-up challenge."],
+    ],
+    visualAlt: "France Cleantech Industries study on cleantech financing",
+    reportLabel: "Inside the report",
+    reportTitle: "Evidence-based findings and practical action",
+    reportPoints: ["A clear view of the sector’s barriers and opportunities", "Exclusive data from industrial stakeholders", "Practical recommendations to improve financing and industrial development"],
+    support: "Need tailored support?",
+    sectorTitle: "A sector under pressure",
+    sectorIntro: "Conducted between March and July 2024, this in-depth study highlights the challenges faced by cleantech companies in France.",
+    methodology: "Methodology and sample",
+    stats: [["18 interviews", "with key sector stakeholders"], ["41 companies", "analysed"], ["6 investment funds", "interviewed"]],
+    objective: "The objective is to understand the financial, technological and structural difficulties holding back industrial cleantech SMEs.",
+    alarming: "Concerning findings",
+    tension: "The study identifies a sector under pressure, particularly because of:",
+    alarms: ["Difficult access to finance", "High industrialisation costs", "Difficulty building strategic partnerships"],
+    fieldAnalysis: "Analysis grounded in the field",
+    fieldOne: "The work involved thirteen industrial cleantech SMEs from the France Cleantech Industries network, sharing their experience and expectations for the future.",
+    fieldTwo: "It provides a clear view of today’s barriers and the levers that can support the long-term growth of companies in the sector.",
+    views: "Three perspectives from the field",
+    quotes: [
+      ["Reindustrialising a country necessarily requires the development of SMEs specialised in building machinery. Simply constructing large factories is not enough.", "Gilles David, CEO of Enertime"],
+      ["Private investors prefer to wait until an innovative industrial SME reaches critical scale before committing substantial capital. That delays the scale-up of innovation.", "An industrial cleantech entrepreneur"],
+      ["France has almost no investment culture for capital-intensive infrastructure projects.", "An entrepreneur and specialist investor"],
+    ],
+    browseQuotes: "Browse testimonials",
+    previousQuote: "Previous testimonial",
+    chooseQuote: "Choose a testimonial",
+    showQuote: "Show testimonial",
+    nextQuote: "Next testimonial",
+    obstaclesKicker: "Industrial cleantech in France",
+    obstaclesTitle: "Major barriers",
+    challengesTitle: "The challenges of finance and industrial development",
+    challengesIntro: "New technologies and innovative industrial solutions face a combination of financial and structural barriers.",
+    challenges: [
+      ["Long and complex funding processes", "Industrial fundraising takes time, involves heavy administration and often comes with demanding financial conditions."],
+      ["High infrastructure and R&D investment", "Capital requirements for research, development and suitable infrastructure materially constrain industrial growth."],
+      ["Venture capital poorly suited to industrialisation", "Long development cycles and delayed returns make industrial companies less compatible with conventional venture-capital models."],
+      ["Difficulty partnering with large groups", "Market access and cooperation with major companies often depend on strong connections and lengthy integration processes."],
+    ],
+    finding: "The finding",
+    financingTitle: "Finance that does not fit",
+    financingIntro: "Financing cleantech companies is a major challenge. Current investment models do not always match the specific needs of industrial innovators.",
+    financing: [
+      ["A short-term venture-capital model", "Venture funds favour short cycles and rapid returns, while cleantech needs patient, structured capital."],
+      ["Essential but expensive development stages", "Before reaching the market, cleantech companies must finance prototypes, regulatory certification and industrial scale-up."],
+      ["A gap between capital and growth", "The shortage of suitable finance creates a critical gap between capital needs, company growth and industrialisation, limiting impact and competitiveness."],
+    ],
+    financingConclusion: "Read the study to explore strategies and solutions that can remove these barriers and accelerate industrial cleantech.",
+    wattsAlt: "Cover of the FCI illustrated financing study with Watts Else",
+    wattsKicker: "In partnership with Watts Else",
+    wattsTitle: "Explore the illustrated study",
+    wattsQuestion: "What is holding back industrial cleantech?",
+    wattsText: "An accessible visual explanation of the principal barriers to financing and scaling industrial cleantech.",
+    wattsButton: "View the illustrated study",
+    comicDownload: "Download the comic PDF",
+    finalKicker: "A 60-page state-of-the-art report delivering practical value for the sector",
+    finalTitle: "Download our study on financing green industrial innovation in France",
+    contact: "Contact us",
+  },
+} as const;
+const t = copy[locale];
+---
+
+<Base
+  title={t.title}
+  description={t.description}
+  path={localizePath("/finance-cleantechs-industrielles-francaises/", locale)}
+  locale={locale}
+  image="/images/etude-cover.png"
+>
+  <article class="study-page">
+    <section class="study-hero" aria-labelledby="study-title">
+      <div class="study-container study-hero__grid">
+        <div class="study-hero__copy">
+          <p class="study-kicker">{t.kicker}</p>
+          <h1 id="study-title">{t.heroTitle}</h1>
+          <p class="study-hero__lede">{t.heroLead}</p>
+          <a class="study-button" href={studyPdf} download>
+            {t.download}
+            <span aria-hidden="true">↓</span>
+          </a>
+          {t.pdfNote ? <p><strong>{t.pdfNote}</strong></p> : null}
+          <dl class="study-hero__facts" aria-label={t.factsLabel}>
+            <div>
+              <dt>{t.facts[0]}</dt>
+              <dd>60</dd>
+            </div>
+            <div>
+              <dt>{t.facts[1]}</dt>
+              <dd>18</dd>
+            </div>
+            <div>
+              <dt>{t.facts[2]}</dt>
+              <dd>41</dd>
+            </div>
+            <div>
+              <dt>{t.facts[3]}</dt>
+              <dd>6</dd>
+            </div>
+          </dl>
+        </div>
+        {
+          design8 ? (
+            <figure class="study-hero__visual">
+              <img
+                src={withBase(design8)}
+                alt={t.coverAlt}
+                width="600"
+                height="600"
+                fetchpriority="high"
+              />
+            </figure>
+          ) : null
+        }
+      </div>
+    </section>
+
+    <nav class="study-toc" aria-label={t.tocLabel}>
+      <div class="study-container study-toc__inner">
+        <span class="study-toc__label">{t.inStudy}</span>
+        <div class="study-toc__links">
+          <a href="#enjeu">{t.toc[0]}</a>
+          <a href="#methodologie">{t.toc[1]}</a>
+          <a href="#obstacles">{t.toc[2]}</a>
+          <a href="#financements">{t.toc[3]}</a>
+          <a href="#bd">{t.toc[4]}</a>
+        </div>
+      </div>
+    </nav>
+
+    <section id="enjeu" class="study-section study-why" aria-labelledby="why-title">
+      <div class="study-container">
+        <p class="study-kicker study-kicker--red">{t.issue}</p>
+        <h2 id="why-title">{t.why}</h2>
+        <div class="study-why__grid">
+          <article class="study-reason">
+            {
+              ar18 ? (
+                <img src={withBase(ar18)} alt="" width="96" height="96" />
+              ) : (
+                <span class="study-reason__number" aria-hidden="true">01</span>
+              )
+            }
+            <h3>{t.reasons[0][0]}</h3>
+            <p>{t.reasons[0][1]}</p>
+          </article>
+          <article class="study-reason">
+            {
+              ar23 ? (
+                <img src={withBase(ar23)} alt="" width="96" height="96" />
+              ) : (
+                <span class="study-reason__number" aria-hidden="true">02</span>
+              )
+            }
+            <h3>{t.reasons[1][0]}</h3>
+            <p>{t.reasons[1][1]}</p>
+          </article>
+          <article class="study-reason">
+            {
+              ar3 ? (
+                <img src={withBase(ar3)} alt="" width="96" height="96" />
+              ) : (
+                <span class="study-reason__number" aria-hidden="true">03</span>
+              )
+            }
+            <h3>{t.reasons[2][0]}</h3>
+            <p>{t.reasons[2][1]}</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="methodologie" class="study-section study-sector" aria-labelledby="sector-title">
+      <div class="study-container study-sector__grid">
+        <div class="study-sector__media">
+          {
+            design3 ? (
+              <img
+                class="study-square-visual"
+                src={withBase(design3)}
+                alt={t.visualAlt}
+                width="600"
+                height="600"
+                loading="lazy"
+              />
+            ) : null
+          }
+          <aside class="study-action-card" aria-label={t.reportLabel}>
+            <p class="study-action-card__label">{t.reportLabel}</p>
+            <h3>{t.reportTitle}</h3>
+            <ul>
+              {t.reportPoints.map((point) => <li>{point}</li>)}
+            </ul>
+            <a class="study-button study-button--light" href={withBase(localizePath("/contact/", locale))}>
+              {t.support}
+              <span aria-hidden="true">→</span>
+            </a>
+          </aside>
+        </div>
+
+        <div class="study-sector__copy">
+          <p class="study-kicker study-kicker--blue">France Cleantech Industries</p>
+          <h2 id="sector-title">{t.sectorTitle}</h2>
+          <p>{t.sectorIntro}</p>
+          <h3>{t.methodology}</h3>
+          <ul class="study-stats">
+            {t.stats.map((stat) => <li><strong>{stat[0]}</strong> {stat[1]}</li>)}
+          </ul>
+          <p>{t.objective}</p>
+          <aside class="study-alarm">
+            <h3>{t.alarming}</h3>
+            <p>{t.tension}</p>
+            <ul>
+              {t.alarms.map((alarm) => <li>{alarm}</li>)}
+            </ul>
+          </aside>
+          <h3>{t.fieldAnalysis}</h3>
+          <p>{t.fieldOne}</p>
+          <p>{t.fieldTwo}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="study-testimonials" aria-labelledby="testimonials-title">
+      <div class="study-container">
+        <p class="study-quote-mark" aria-hidden="true">“</p>
+        <h2 id="testimonials-title" class="visually-hidden">{t.views}</h2>
+        <div class="study-slider" data-study-slider>
+          <div class="study-slider__viewport" aria-live="polite">
+            <figure class="study-testimonial" data-study-slide>
+              <blockquote>{t.quotes[0][0]}</blockquote>
+              <figcaption>{t.quotes[0][1]}</figcaption>
+            </figure>
+            <figure class="study-testimonial" data-study-slide hidden>
+              <blockquote>{t.quotes[1][0]}</blockquote>
+              <figcaption>{t.quotes[1][1]}</figcaption>
+            </figure>
+            <figure class="study-testimonial" data-study-slide hidden>
+              <blockquote>{t.quotes[2][0]}</blockquote>
+              <figcaption>{t.quotes[2][1]}</figcaption>
+            </figure>
+          </div>
+          <div class="study-slider__controls" role="group" aria-label={t.browseQuotes}>
+            <button
+              class="study-slider__arrow"
+              type="button"
+              data-study-prev
+              aria-label={t.previousQuote}
+            >
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                <path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </button>
+            <p class="study-slider__status" aria-live="polite">
+              <span data-study-current>1</span><span aria-hidden="true"> / </span><span>3</span>
+            </p>
+            <div class="study-slider__dots" role="group" aria-label={t.chooseQuote}>
+              <button type="button" data-study-dot aria-label={`${t.showQuote} 1`} aria-pressed="true"></button>
+              <button type="button" data-study-dot aria-label={`${t.showQuote} 2`} aria-pressed="false"></button>
+              <button type="button" data-study-dot aria-label={`${t.showQuote} 3`} aria-pressed="false"></button>
+            </div>
+            <button
+              class="study-slider__arrow"
+              type="button"
+              data-study-next
+              aria-label={t.nextQuote}
+            >
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                <path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="obstacles" class="study-section study-obstacles" aria-labelledby="obstacles-title">
+      <div class="study-container">
+        <p class="study-kicker study-kicker--red">{t.obstaclesKicker}</p>
+        <h2 id="obstacles-title">{t.obstaclesTitle}</h2>
+        <div class="study-obstacles__grid study-obstacles__grid--text">
+          <div class="study-obstacles__copy">
+            <h3>{t.challengesTitle}</h3>
+            <p>{t.challengesIntro}</p>
+            <div class="study-challenges">
+              {t.challenges.map((challenge, index) => (
+                <article>
+                  <h4><span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span> {challenge[0]}</h4>
+                  <p>{challenge[1]}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="financements" class="study-financing" aria-labelledby="financing-title">
+      <div class="study-container study-financing__inner">
+        <div class="study-financing__copy">
+          <p class="study-kicker study-kicker--red">{t.finding}</p>
+          <h2 id="financing-title">{t.financingTitle}</h2>
+          <p>{t.financingIntro}</p>
+          <div class="study-financing__points">
+            {t.financing.map((point, index) => (
+              <article>
+                <h3><span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span> {point[0]}</h3>
+                <p>{point[1]}</p>
+              </article>
+            ))}
+          </div>
+          <p class="study-financing__conclusion">
+            {t.financingConclusion}
+          </p>
+          <a class="study-button" href={studyPdf} download>
+            {t.download}
+            <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="bd" class="study-watts" aria-labelledby="watts-title">
+      <div class="study-container study-watts__grid">
+        <figure class="study-watts__cover">
+          <img
+            src={withBase(watts)}
+            alt={t.wattsAlt}
+            width="1024"
+            height="1536"
+            loading="lazy"
+          />
+        </figure>
+        <div class="study-watts__copy">
+          <p class="study-kicker study-kicker--red">{t.wattsKicker}</p>
+          <h2 id="watts-title">{t.wattsTitle}</h2>
+          <h3>{t.wattsQuestion}</h3>
+          <p>{t.wattsText}</p>
+          <div class="study-actions">
+            <a
+              class="study-button"
+              href="https://www.wattselse.com/tomes/qu-est-ce-qui-bloque-le-developpement-des-cleantec"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {t.wattsButton}
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a class="study-text-link" href={comicPdf} download>
+              {t.comicDownload} <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="study-final" aria-labelledby="final-title">
+      <div class="study-container study-final__grid">
+        <div class="study-final__copy">
+          <p class="study-kicker study-kicker--gold">{t.finalKicker}</p>
+          <h2 id="final-title">{t.finalTitle}</h2>
+          <div class="study-actions">
+            <a class="study-button" href={studyPdf} download>
+              {t.download}
+              <span aria-hidden="true">↓</span>
+            </a>
+            <a class="study-text-link study-text-link--light" href={withBase(localizePath("/contact/", locale))}>
+              {t.contact} <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </article>
+
+  <script>
+    const slider = document.querySelector<HTMLElement>("[data-study-slider]");
+    const slides = Array.from(
+      slider?.querySelectorAll<HTMLElement>("[data-study-slide]") ?? [],
+    );
+    const dots = Array.from(
+      slider?.querySelectorAll<HTMLButtonElement>("[data-study-dot]") ?? [],
+    );
+    const previousButton = slider?.querySelector<HTMLButtonElement>("[data-study-prev]");
+    const nextButton = slider?.querySelector<HTMLButtonElement>("[data-study-next]");
+    const currentSlide = slider?.querySelector<HTMLElement>("[data-study-current]");
+    let activeIndex = 0;
+
+    const showSlide = (requestedIndex: number) => {
+      if (!slides.length) return;
+
+      activeIndex = (requestedIndex + slides.length) % slides.length;
+      slides.forEach((slide, slideIndex) => {
+        slide.hidden = slideIndex !== activeIndex;
+      });
+      dots.forEach((item, dotIndex) => {
+        item.setAttribute("aria-pressed", String(dotIndex === activeIndex));
+      });
+      if (currentSlide) currentSlide.textContent = String(activeIndex + 1);
+    };
+
+    dots.forEach((dot, index) => {
+      dot.addEventListener("click", () => showSlide(index));
+    });
+
+    previousButton?.addEventListener("click", () => showSlide(activeIndex - 1));
+    nextButton?.addEventListener("click", () => showSlide(activeIndex + 1));
+    slider?.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        showSlide(activeIndex - 1);
+      }
+      if (event.key === "ArrowRight") {
+        event.preventDefault();
+        showSlide(activeIndex + 1);
+      }
+    });
+  </script>
+</Base>

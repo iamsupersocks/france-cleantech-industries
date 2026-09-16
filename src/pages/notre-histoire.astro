@@ -1,0 +1,454 @@
+---
+import Base from "../layouts/Base.astro";
+import { hasLocalImage, localImage } from "../lib/assets";
+import { withBase } from "../lib/paths";
+import { siteConfig } from "../lib/site";
+import { localizePath, type Locale } from "../lib/i18n";
+import "../styles/history-page.css";
+
+interface Props {
+  locale?: Locale;
+}
+
+const locale: Locale = Astro.props.locale ?? "fr";
+const activeMemberCount2026 = 20;
+
+const heroImage = localImage(
+  "/images/historical/pexels-johannes-670.jpg",
+  "/images/historical/pexels-johannes.jpg",
+);
+const foundingImage = localImage(
+  "/images/historical/image2.jpg",
+  "/images/industrie-echangeur.jpg",
+);
+
+type HistoryChapter = {
+  date: string;
+  eyebrow: string;
+  title: string;
+  text: string;
+  proof: string;
+  image?: string;
+  founders?: string[];
+};
+
+const chaptersByLocale: Record<Locale, HistoryChapter[]> = {
+  fr: [
+  {
+    date: "Avant 2023",
+    eyebrow: "Le besoin",
+    title: "Faire entendre la réalité des PME industrielles innovantes.",
+    text: "Les cleantechs industrielles développent des équipements concrets, mais leurs cycles de recherche, de démonstration et d’industrialisation sont longs. Elles avaient besoin d’une voix collective capable de porter leurs enjeux auprès des marchés, des partenaires et des pouvoirs publics.",
+    proof: "Un constat partagé : l’innovation industrielle ne se finance, ne se déploie et ne s’exporte pas comme un service numérique.",
+  },
+  {
+    date: "Mars 2023",
+    eyebrow: "La création",
+    title: "France Cleantech Industries devient une association loi 1901.",
+    text: "FCI naît pour réunir des dirigeants qui partagent les mêmes contraintes industrielles et la même ambition : faire émerger en France des technologies de transition énergétique capables de passer à l’échelle.",
+    proof: "Une structure indépendante, conçue pour représenter les intérêts communs de ses membres.",
+    image: foundingImage,
+    founders: ["Airthium", "Ananké", "CIXTEN", "Enertime", "Entent", "Hevatech", "PackGy", "Sarus", "Stolect", "Sylfen", "Terrao"],
+  },
+  {
+    date: "Aujourd’hui",
+    eyebrow: "Le collectif",
+    title: `${activeMemberCount2026} membres actifs en 2026, réunis autour d’un même cap industriel.`,
+    text: "Pompes à chaleur, chaleur fatale, stockage, hydrogène, production d’électricité, traitement de l’air et de l’eau : FCI rassemble des technologies différentes parce que la décarbonation de l’industrie exige plusieurs réponses complémentaires.",
+    proof: "Le collectif partage les retours de terrain, construit des positions communes et rend les solutions de ses membres plus lisibles.",
+  },
+  {
+    date: "Demain",
+    eyebrow: "L’ambition",
+    title: "Transformer l’innovation française en capacité industrielle durable.",
+    text: "FCI agit pour raccourcir le chemin entre le prototype et l’usine : reconnaissance des technologies, accès aux financements, dialogue réglementaire, coopérations et ouverture de nouveaux marchés en France comme en Europe.",
+    proof: "Défendre la neutralité technologique et donner aux solutions performantes les conditions de leur déploiement.",
+  },
+  ],
+  en: [
+    {
+      date: "Before 2023",
+      eyebrow: "The need",
+      title: "Make the realities of innovative industrial SMEs heard.",
+      text: "Industrial cleantech companies build real equipment, but their research, demonstration and industrialisation cycles are long. They needed a collective voice able to represent their challenges to markets, partners and public authorities.",
+      proof: "A shared observation: industrial innovation is not financed, deployed or exported like a digital service.",
+    },
+    {
+      date: "March 2023",
+      eyebrow: "The founding",
+      title: "France Cleantech Industries becomes a French non-profit association.",
+      text: "FCI is created to bring together leaders who face the same industrial constraints and share one ambition: to develop energy-transition technologies in France that can reach commercial scale.",
+      proof: "An independent organisation designed to represent its members’ common interests.",
+      image: foundingImage,
+      founders: ["Airthium", "Ananké", "CIXTEN", "Enertime", "Entent", "Hevatech", "PackGy", "Sarus", "Stolect", "Sylfen", "Terrao"],
+    },
+    {
+      date: "Today",
+      eyebrow: "The collective",
+      title: `${activeMemberCount2026} active members in 2026, united by one industrial direction.`,
+      text: "Heat pumps, waste heat, storage, hydrogen, electricity generation, air and water treatment: FCI brings together different technologies because industrial decarbonisation requires complementary answers.",
+      proof: "Members share field experience, build common positions and make their solutions easier to understand.",
+    },
+    {
+      date: "Tomorrow",
+      eyebrow: "The ambition",
+      title: "Turn French innovation into lasting industrial capacity.",
+      text: "FCI works to shorten the path from prototype to factory through technology recognition, access to finance, regulatory dialogue, cooperation and new markets in France and Europe.",
+      proof: "Defend technology neutrality and give high-performing solutions the conditions they need to scale.",
+    },
+  ],
+};
+const historyChapters = chaptersByLocale[locale];
+
+const copy = {
+  fr: {
+    title: "Notre Histoire",
+    description: "France Cleantech Industries a été fondée en mars 2023. Association régie par la loi de 1901.",
+    eyebrow: "Notre histoire · Association française",
+    heroTitle: "Une voix collective pour faire grandir l’industrie cleantech.",
+    heroLead: "France Cleantech Industries est née en mars 2023 d’une conviction simple : les technologies qui décarbonent l’industrie doivent aussi pouvoir être financées, fabriquées et déployées à grande échelle.",
+    pageNav: "Parcourir la page",
+    journey: "Découvrir le parcours",
+    officeLink: "Rencontrer le bureau",
+    heroAlt: "Installation industrielle française",
+    heroCaption: "Le point de départ d’un collectif construit par et pour les industriels.",
+    factsLabel: "Repères sur France Cleantech Industries",
+    founded: "Création de l’association",
+    activeMembers: "membres actifs",
+    memberHint: "En 2026 · PME industrielles françaises",
+    foundersLabel: "Les 11 membres fondateurs",
+    region: "France & Europe",
+    regionHint: "Un dialogue public et industriel",
+    storyKicker: "Le récit",
+    storyTitle: "Du besoin partagé au collectif industriel.",
+    storyIntro: "Quatre étapes pour comprendre pourquoi FCI existe, ce qu’elle rassemble et ce qu’elle cherche à rendre possible.",
+    equipmentAlt: "Équipement industriel français",
+    deployment: "De l’innovation au déploiement industriel.",
+    manifestoKicker: "Ce qui nous relie",
+    manifestoTitle: "La transition industrielle ne repose pas sur une solution unique.",
+    manifestoText: "Elle avance lorsque des technologies complémentaires rencontrent des industriels, des capitaux et un cadre public capable de soutenir leur passage à l’échelle.",
+    represent: "Représenter",
+    representText: "les réalités industrielles de nos membres.",
+    connect: "Relier",
+    connectText: "entreprises, filières, financeurs et décideurs.",
+    accelerate: "Accélérer",
+    accelerateText: "le déploiement des solutions performantes.",
+    governance: "La gouvernance",
+    officeTitle: "Le bureau de France Cleantech Industries",
+    officeText: "Des dirigeants engagés dans l’industrie et la transition énergétique, réunis pour porter la voix du collectif.",
+    portrait: "Portrait de",
+    monogram: "Monogramme typographique de",
+    unavailable: "portrait non disponible",
+    monogramLabel: "Monogramme\nportrait non disponible",
+    newTab: "nouvel onglet",
+  },
+  en: {
+    title: "Our Story",
+    description: "France Cleantech Industries was founded in March 2023 as an association representing innovative French industrial SMEs.",
+    eyebrow: "Our story · French industry association",
+    heroTitle: "A collective voice to grow industrial cleantech.",
+    heroLead: "France Cleantech Industries was born in March 2023 from a simple conviction: technologies that decarbonise industry must also be financed, manufactured and deployed at scale.",
+    pageNav: "Explore this page",
+    journey: "Discover the journey",
+    officeLink: "Meet the board",
+    heroAlt: "French industrial installation",
+    heroCaption: "The starting point of a collective built by and for industrial companies.",
+    factsLabel: "France Cleantech Industries at a glance",
+    founded: "Association founded",
+    activeMembers: "active members",
+    memberHint: "In 2026 · French industrial SMEs",
+    foundersLabel: "The 11 founding members",
+    region: "France & Europe",
+    regionHint: "Public and industrial dialogue",
+    storyKicker: "The story",
+    storyTitle: "From a shared need to an industrial collective.",
+    storyIntro: "Four stages explain why FCI exists, what it brings together and what it works to make possible.",
+    equipmentAlt: "French industrial equipment",
+    deployment: "From innovation to industrial deployment.",
+    manifestoKicker: "What connects us",
+    manifestoTitle: "The industrial transition does not depend on a single solution.",
+    manifestoText: "It advances when complementary technologies meet industrial expertise, capital and a public-policy framework capable of supporting scale-up.",
+    represent: "Represent",
+    representText: "the industrial realities our members face.",
+    connect: "Connect",
+    connectText: "companies, sectors, investors and decision-makers.",
+    accelerate: "Accelerate",
+    accelerateText: "the deployment of high-performing solutions.",
+    governance: "Governance",
+    officeTitle: "The France Cleantech Industries board",
+    officeText: "Industry and energy-transition leaders working together to carry the collective’s voice.",
+    portrait: "Portrait of",
+    monogram: "Typographic monogram of",
+    unavailable: "portrait unavailable",
+    monogramLabel: "Monogram\nportrait unavailable",
+    newTab: "opens in a new tab",
+  },
+} as const;
+const t = copy[locale];
+
+const bureauEn = [
+  {
+    ...siteConfig.bureau[0],
+    role: "President",
+    bio: "Frédéric Thévenod founded H2P in 2009 after thirteen years at Renault and Dassault and an engineering degree from INSA.\n\nOver fifteen years he developed an innovative waste-heat recovery technology that provides manufacturers with an effective decarbonisation solution and attractive returns on investment.\n\nIn 2023 H2P merged with HEVATECH with support from energy company EREN Groupe and Banque des Territoires. Frédéric became HEVATECH’s Director of Business Development and Programmes. The company specialises in recovering industrial waste heat; its first installations are operating and deployment continues.\n\nAlongside his role at HEVATECH, Frédéric serves as President of France Cleantech Industries. This dual role gives him a detailed understanding of the challenges and opportunities facing French cleantech.",
+  },
+  {
+    ...siteConfig.bureau[1],
+    role: "Vice-President",
+    bio: "Antoine Meffre is the founder and President of Eco-Tech Ceram, created in 2015 to recover industrial waste heat, reduce CO₂ emissions and improve energy efficiency in heavy industry.\n\nHe develops technologies that lower energy costs and emissions while strengthening the economic competitiveness of industrial companies. Antoine is recognised as an active contributor to France’s environmental transition and to a greener, more resilient industry.",
+  },
+  {
+    ...siteConfig.bureau[2],
+    role: "Vice-President",
+    bio: "Jaouad Zemmouri is the founder and President of TERRAO and combines scientific expertise with clean-technology entrepreneurship.\n\nHe has designed several innovative technologies:\n\n- TERRAO®, a system that reduces or eliminates air pollution from industrial and human activity\n- CARBOdown®, a technology designed to reduce CO₂ emissions\n- TerraoSave, an industrial flue-gas washing system that captures pollutants and recovers energy.",
+  },
+  {
+    ...siteConfig.bureau[3],
+    role: "Vice-President",
+    bio: "An engineer by training, Guillaume Arnaud has worked for several years in energy recovery and industrial transition. As an FCI Vice-President, he contributes to members’ export and international-development priorities.\n\nA graduate of Icam Toulouse specialising in thermodynamics, with professional experience in the United Kingdom, Guillaume focuses on technologies that combine energy performance with a positive environmental impact.\n\nAs European Sales Engineer at Enogia, he helps deploy Organic Rankine Cycle technology that converts waste heat into electricity. This role has given him substantial field experience with industrial and environmental stakeholders across Europe.",
+  },
+  {
+    ...siteConfig.bureau[4],
+    role: "Treasurer",
+    bio: "Eric Morelle is Treasurer of France Cleantech Industries.\n\nHe is also co-founder and CEO of ExtraJool, an innovative energy start-up.\n\nAt ExtraJool, Eric leads a team developing technologies to:\n\n- Recover industrial waste heat\n- Materially reduce industrial customers’ electricity bills\n- Cut CO₂ emissions and improve energy efficiency.\n\nHis work combines financial expertise, technological innovation and commitment to the energy transition, reflecting FCI’s support for innovative SMEs.",
+  },
+  {
+    ...siteConfig.bureau[5],
+    role: "Secretary-General",
+    bio: "Anaël Baulard is a business engineer with international experience at ENERTIME, Schneider Electric and UNHCR in Bangladesh. A specialist in waste-heat recovery and energy solutions for emerging markets, he coordinates FCI’s members and works to make clean technologies accessible and competitive in France.",
+  },
+];
+const bureau = locale === "fr" ? siteConfig.bureau : bureauEn;
+
+function initials(name: string): string {
+  return name
+    .trim()
+    .split(/\s+/)
+    .map((part) => part[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
+}
+---
+
+<Base
+  title={t.title}
+  description={t.description}
+  path={localizePath("/notre-histoire/", locale)}
+  locale={locale}
+>
+  <div class="history-page">
+    <header class="history-hero">
+      <div class="shell history-hero__grid">
+        <div class="history-hero__copy" data-history-reveal>
+          <p class="history-eyebrow">{t.eyebrow}</p>
+          <h1>{t.heroTitle}</h1>
+          <p class="history-hero__lead">{t.heroLead}</p>
+          <nav class="history-hero__links" aria-label={t.pageNav}>
+            <a href="#notre-parcours">{t.journey} <span aria-hidden="true">↓</span></a>
+            <a href="#bureau">{t.officeLink} <span aria-hidden="true">→</span></a>
+          </nav>
+        </div>
+
+        <figure class="history-hero__visual" data-history-reveal>
+          <img
+            src={withBase(heroImage)}
+            alt={t.heroAlt}
+            width="1200"
+            height="900"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+          />
+          <figcaption>
+            <span>2023</span>
+            <p>{t.heroCaption}</p>
+          </figcaption>
+          <img class="history-hero__mark" src={withBase("/images/ico-fci.png")} alt="" width="52" height="80" />
+        </figure>
+      </div>
+
+      <ul class="shell history-hero__facts" aria-label={t.factsLabel}>
+        <li><span>01</span><strong>{locale === "fr" ? "Mars 2023" : "March 2023"}</strong><small>{t.founded}</small></li>
+        <li><span>02</span><strong>{activeMemberCount2026} {t.activeMembers}</strong><small>{t.memberHint}</small></li>
+        <li><span>03</span><strong>{t.region}</strong><small>{t.regionHint}</small></li>
+      </ul>
+    </header>
+
+    <section id="notre-parcours" class="history-narrative" aria-labelledby="history-narrative-title">
+      <div class="shell history-narrative__grid">
+        <header class="history-narrative__intro" data-history-reveal>
+          <p class="history-eyebrow">{t.storyKicker}</p>
+          <h2 id="history-narrative-title">{t.storyTitle}</h2>
+          <p>{t.storyIntro}</p>
+          <div class="history-narrative__rail" aria-hidden="true">
+            {historyChapters.map((_, index) => <span>{String(index + 1).padStart(2, "0")}</span>)}
+          </div>
+        </header>
+
+        <ol class="history-chapters">
+          {
+            historyChapters.map((chapter, index) => (
+              <li class="history-chapter" data-history-reveal>
+                <header class="history-chapter__meta">
+                  <span>{String(index + 1).padStart(2, "0")}</span>
+                  <p>{chapter.eyebrow}</p>
+                  <time>{chapter.date}</time>
+                </header>
+                <div class="history-chapter__copy">
+                  <h3>{chapter.title}</h3>
+                  <p>{chapter.text}</p>
+                  {chapter.founders ? (
+                    <div class="history-chapter__founders">
+                      <p>{t.foundersLabel}</p>
+                      <ul>
+                        {chapter.founders.map((founder) => <li>{founder}</li>)}
+                      </ul>
+                    </div>
+                  ) : null}
+                  <blockquote>{chapter.proof}</blockquote>
+                </div>
+                {chapter.image ? (
+                  <figure class="history-chapter__image">
+                    <img src={withBase(chapter.image)} alt={t.equipmentAlt} width="900" height="600" loading="lazy" decoding="async" />
+                    <figcaption>{t.deployment}</figcaption>
+                  </figure>
+                ) : null}
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+
+    <section class="history-manifesto" aria-labelledby="history-manifesto-title">
+      <div class="shell history-manifesto__grid" data-history-reveal>
+        <div class="history-manifesto__symbol" aria-hidden="true">
+          <span></span>
+          <img src={withBase("/images/ico-fci.png")} alt="" width="52" height="80" />
+        </div>
+        <div class="history-manifesto__copy">
+          <p class="history-eyebrow">{t.manifestoKicker}</p>
+          <h2 id="history-manifesto-title">{t.manifestoTitle}</h2>
+          <p>{t.manifestoText}</p>
+          <ul>
+            <li><span>01</span><p><strong>{t.represent}</strong> {t.representText}</p></li>
+            <li><span>02</span><p><strong>{t.connect}</strong> {t.connectText}</p></li>
+            <li><span>03</span><p><strong>{t.accelerate}</strong> {t.accelerateText}</p></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="bureau" class="history-office" aria-labelledby="bureau-title">
+      <div class="history-office__shell">
+        <header class="history-office__head" data-history-reveal>
+          <div>
+            <p class="history-eyebrow">{t.governance}</p>
+            <h2 id="bureau-title">{t.officeTitle}</h2>
+          </div>
+          <p>
+            {t.officeText}
+          </p>
+        </header>
+
+        <ol class="history-team">
+          {
+            bureau.map((person) => {
+              const portrait =
+                person.portrait && hasLocalImage(person.portrait)
+                  ? person.portrait
+                  : "";
+              const bioBlocks = person.bio.split("\n\n");
+
+              return (
+                <li class="history-person" data-history-reveal>
+                  <figure class="history-person__portrait">
+                    {portrait ? (
+                      <img
+                        src={withBase(portrait)}
+                        alt={`${t.portrait} ${person.name}`}
+                        width="714"
+                        height="714"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    ) : (
+                      <div
+                        class="history-person__monogram"
+                        role="img"
+                        aria-label={`${t.monogram} ${person.name}, ${t.unavailable}`}
+                      >
+                        <span class="history-person__initials" aria-hidden="true">
+                          {initials(person.name)}
+                        </span>
+                        <span class="history-person__placeholder-label" aria-hidden="true">
+                          {t.monogramLabel.split("\n")[0]}<br />{t.monogramLabel.split("\n")[1]}
+                        </span>
+                      </div>
+                    )}
+                  </figure>
+
+                  <div class="history-person__copy">
+                    <h3>{person.name}</h3>
+                    <p class="history-person__role">{person.role}</p>
+                    <div class="history-person__bio">
+                      {
+                        bioBlocks.map((block) => {
+                          const lines = block.split("\n");
+                          const isList = lines.every((line) => line.startsWith("- "));
+
+                          return isList ? (
+                            <ul>
+                              {lines.map((line) => (
+                                <li>{line.slice(2)}</li>
+                              ))}
+                            </ul>
+                          ) : (
+                            <p>{block}</p>
+                          );
+                        })
+                      }
+                    </div>
+                    <p class="history-person__social">
+                      <a href={person.linkedin} target="_blank" rel="noreferrer">
+                        LinkedIn<span aria-hidden="true"> ↗</span>
+                        <span class="visually-hidden"> {person.name} ({t.newTab})</span>
+                      </a>
+                    </p>
+                  </div>
+                </li>
+              );
+            })
+          }
+        </ol>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const page = document.querySelector<HTMLElement>(".history-page");
+    const reveals = page?.querySelectorAll<HTMLElement>("[data-history-reveal]");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    if (page && reveals?.length && "IntersectionObserver" in window && !reduceMotion.matches) {
+      page.classList.add("is-reveal-ready");
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          });
+        },
+        { rootMargin: "0px 0px -10%", threshold: 0.1 },
+      );
+
+      reveals.forEach((element) => observer.observe(element));
+      window.addEventListener("pagehide", () => observer.disconnect(), { once: true });
+    } else {
+      reveals?.forEach((element) => element.classList.add("is-visible"));
+    }
+  </script>
+</Base>

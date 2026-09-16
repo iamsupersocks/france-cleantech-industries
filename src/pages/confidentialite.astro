@@ -1,0 +1,59 @@
+---
+import Base from "../layouts/Base.astro";
+import { siteConfig } from "../lib/site";
+import "../styles/legal-page.css";
+---
+
+<Base
+  title="Politique de confidentialité"
+  description="Politique de confidentialité et information RGPD de France Cleantech Industries."
+  path="/confidentialite/"
+  alternatePath="/en/privacy/"
+>
+  <section class="legal-page" aria-labelledby="privacy-title">
+    <div class="shell legal-page__layout">
+      <header class="legal-page__intro">
+        <p class="legal-page__eyebrow">Vos données · vos droits</p>
+        <h1 id="privacy-title">Politique de confidentialité</h1>
+        <p class="legal-page__lead">Cette page explique simplement quelles données peuvent être traitées lors de votre visite et lorsque vous contactez l’association.</p>
+        <p class="legal-page__updated">Dernière mise à jour : 31 août 2026</p>
+      </header>
+
+      <div class="legal-page__content">
+        <section class="legal-section">
+          <h2>Responsable du traitement</h2>
+          <p>Le responsable du traitement est <strong>France Cleantech Industries (FCI)</strong>, association déclarée régie par la loi du 1er juillet 1901, dont le siège est situé 68 boulevard du Général Koenig, 92200 Neuilly-sur-Seine.</p>
+          <p>Pour toute question relative à vos données : <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>.</p>
+        </section>
+
+        <section class="legal-section">
+          <h2>Données traitées et finalités</h2>
+          <h3>Lorsque vous consultez le site</h3>
+          <p>L’hébergeur peut traiter des données techniques nécessaires à la mise à disposition et à la sécurité du site, notamment l’adresse IP, la date et l’heure de la requête, la page demandée, le navigateur et le système utilisés. Ce traitement repose sur l’intérêt légitime de FCI à assurer le fonctionnement et la sécurité de son site.</p>
+          <h3>Lorsque vous nous contactez</h3>
+          <p>Le formulaire de contact prépare un message dans votre propre application de messagerie : il ne transmet ni ne stocke vos données sur le serveur du site. Si vous envoyez ensuite l’e-mail, FCI traite les coordonnées et le contenu que vous fournissez afin de répondre à votre demande, sur la base de votre démarche et de l’intérêt légitime de l’association à gérer ses échanges.</p>
+          <p>Ne transmettez pas d’informations sensibles qui ne seraient pas nécessaires au traitement de votre demande.</p>
+        </section>
+
+        <section class="legal-section">
+          <h2>Search Console, cookies et services tiers</h2>
+          <p>FCI utilise Google Search Console pour suivre la visibilité du site dans les résultats du moteur de recherche. La propriété du domaine est vérifiée par un jeton technique. Le site n’intègre actuellement ni Google Analytics, ni Google Tag Manager, ni publicité, ni outil de profilage.</p>
+          <p class="legal-callout"><strong>Aucune bannière cookies n’est donc nécessaire dans la configuration actuelle :</strong> le site ne dépose pas de traceur non essentiel soumis au consentement.</p>
+          <p>Les polices sont hébergées avec le site et non chargées depuis les serveurs de Google. Les liens vers LinkedIn, YouTube ou les sites des membres ne transmettent des informations à ces services que lorsque vous choisissez de les ouvrir ; leurs propres politiques s’appliquent alors.</p>
+        </section>
+
+        <section class="legal-section">
+          <h2>Destinataires et conservation</h2>
+          <p>Les messages reçus sont accessibles uniquement aux personnes habilitées au sein de FCI et, lorsque cela est nécessaire, à ses prestataires techniques soumis à des obligations de confidentialité. Les échanges sont conservés pendant la durée nécessaire au traitement de la demande, puis archivés ou supprimés selon les obligations légales et les besoins de suivi de l’association.</p>
+          <p>Les journaux techniques de l’hébergement sont gérés par Hostinger selon ses conditions de service et ses mesures de sécurité.</p>
+        </section>
+
+        <section class="legal-section">
+          <h2>Vos droits</h2>
+          <p>Selon votre situation, vous pouvez demander l’accès, la rectification, l’effacement ou la limitation de vos données, et vous opposer à certains traitements. Vous pouvez exercer ces droits en écrivant à <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>. Afin d’éviter une divulgation à un tiers, un justificatif d’identité pourra être demandé uniquement en cas de doute raisonnable sur votre identité.</p>
+          <p>Si vous estimez, après nous avoir contactés, que vos droits ne sont pas respectés, vous pouvez adresser une réclamation à la <a href="https://www.cnil.fr/" rel="noreferrer">CNIL</a>.</p>
+        </section>
+      </div>
+    </div>
+  </section>
+</Base>
