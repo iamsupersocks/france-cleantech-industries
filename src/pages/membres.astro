@@ -18,7 +18,7 @@ const memberCollection = locale === "fr" ? "members" : "membersEn";
 const members = (await getCollection(memberCollection))
   .filter((member) => member.data.listed)
   .sort((a, b) => a.data.order - b.data.order);
-const featuredMember = members.find((member) => member.id === "fenixenergy") ?? members[0];
+const featuredMember = members.find((member) => member.id === "noria") ?? members[0];
 const memberFilters = memberFiltersByLocale[locale];
 const copy = {
   fr: {
