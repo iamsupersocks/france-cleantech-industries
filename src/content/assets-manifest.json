@@ -390,14 +390,14 @@
     "sha256": "0ad16a98aa24980712bbb6afa3e5c4585b461a007fa87b490a54f8399f0b7d3a"
   },
   {
+    "path": "public/images/members/extrajool-logo.png",
+    "bytes": 56611,
+    "sha256": "5bdc34143d170ef508154e34234d6154e6647153a21153b19a0aee979393a1a0"
+  },
+  {
     "path": "public/images/members/extrajool-machine.png",
     "bytes": 774525,
     "sha256": "e28512b4c8f788f213ada03a1eef9cefc50a2fa3b52028cfc5f23883427cea4c"
-  },
-  {
-    "path": "public/images/members/extrajool.png",
-    "bytes": 8987,
-    "sha256": "1504851c3cbf01167da18927fa7250d25335402b1046963e7e910d5f7b400882"
   },
   {
     "path": "public/images/members/fenix-energy.jpeg",
@@ -423,6 +423,16 @@
     "path": "public/images/members/hevatech.png",
     "bytes": 13085,
     "sha256": "98cc2b2332940587d1212e19034036741be0f5eefc437bfdb07a976185a10b4f"
+  },
+  {
+    "path": "public/images/members/noria-logo.png",
+    "bytes": 8669,
+    "sha256": "324e0d4bbea4c899c7a3662d9b8218b564d69ca6f9ddd2a541c5ae5be60fc8a2"
+  },
+  {
+    "path": "public/images/members/noria-visuel.png",
+    "bytes": 968008,
+    "sha256": "e78068359d2618747893b6d037ba10c9a4b8e714ee0972ff44a77d385e5e2b4b"
   },
   {
     "path": "public/images/members/packgy-process-comparison.png",

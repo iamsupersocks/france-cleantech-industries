@@ -20,9 +20,9 @@ filters:
 joined: "Membre actif depuis décembre 2023"
 isNew: false
 listed: true
-logo: "/images/members/extrajool.png"
+logo: "/images/members/extrajool-logo.png"
 logoOnDark: false
-logoScale: 1.85
+logoScale: 1
 visual: "/images/members/extrajool-machine.png"
 visualFit: "contain"
 visualAlt: "Vue 3D d’une machine de valorisation thermique ExtraJool"

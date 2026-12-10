@@ -20,9 +20,9 @@ filters:
 joined: "Active member since December 2023"
 isNew: false
 listed: true
-logo: "/images/members/extrajool.png"
+logo: "/images/members/extrajool-logo.png"
 logoOnDark: false
-logoScale: 1.85
+logoScale: 1
 visual: "/images/members/extrajool-machine.png"
 visualFit: "contain"
 visualAlt: "3D view of an ExtraJool heat-recovery machine"
