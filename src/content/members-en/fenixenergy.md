@@ -1,14 +1,14 @@
 ---
 name: "Fenix Energy"
 headline: "Low-carbon industrial boilers"
-summary: "Fenix Energy decarbonises high-temperature industrial heat above 300°C with a 200 kW to 6 MW low-carbon boiler fuelled primarily by recycled iron powder. It provides manufacturers with a turnkey service covering both equipment and the supply of certified green iron fuel."
+summary: "Fenix Energy decarbonises high-temperature industrial heat up to 900°C with a 200 kW to 6 MW low-carbon boiler fuelled primarily by recycled iron powder. It provides manufacturers with a turnkey service covering both equipment and the supply of certified green iron fuel."
 solution: "A low-carbon industrial boiler fuelled by recycled iron powder."
 principle: "Iron powder oxidises to produce heat; the resulting oxide can then be regenerated using green hydrogen."
 applications:
   - "Industrial drying"
   - "Distillation"
   - "High-temperature processes"
-keyFact: "200 kW to 6 MW · above 300°C"
+keyFact: "200 kW to 6 MW · up to 900°C"
 tags:
   - "Recycled iron"
   - "High temperature"
@@ -27,7 +27,7 @@ order: 4
 sourceUrl: "https://www.france-cleantech-industries.com/fenixenergy/"
 ---
 
-Founded in Lyon in 2023, Fenix Energy is a French deeptech company transforming the decarbonisation of high-temperature industrial heat above 300°C. Its 200 kW to 6 MW low-carbon boiler uses recycled iron powder as its only fuel and emits no CO₂ during combustion.
+Founded in Lyon in 2023, Fenix Energy is a French deeptech company transforming the decarbonisation of high-temperature industrial heat up to 900°C. Its 200 kW to 6 MW low-carbon boiler uses recycled iron powder as its only fuel and emits no CO₂ during combustion.
 
 ## The recycled iron-powder boiler
 
