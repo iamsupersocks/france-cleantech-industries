@@ -71,6 +71,23 @@ Source vérifiée le 2026-08-28 via l'API publique :
 
 Aucun contenu n'a été inventé. Les emojis du thème WordPress ont été retirés à la normalisation. Le formulaire de contact Divi et l'inscription Mailchimp n'ont pas été reproduits.
 
+## Publication en ligne (Hostinger, FTPS)
+
+Le site public est servi à la racine de `domains/france-cleantech-industries.com/public_html`
+sur l'hébergement Hostinger de l'association (pas par GitHub Pages ni par le bundle `/site/`).
+
+```bash
+scripts/deploy-hostinger.sh --dry-run                 # construit et liste les fichiers qui changeraient
+scripts/deploy-hostinger.sh                           # sauvegarde, envoie, vérifie en HTTPS
+scripts/deploy-hostinger.sh --rollback <déploiement>  # remet les versions précédentes
+```
+
+- Identifiants hors dépôt, dans `~/.config/fci-hostinger/` (`host`, `user`, `password`, droits 600).
+- Le certificat FTP (`*.hstgr.io`, servi sur une IP) est vérifié avant chaque connexion.
+- Seuls les fichiers nouveaux ou modifiés partent ; rien n'est supprimé en ligne hors retour arrière.
+- Chaque envoi garde les versions remplacées dans `~/Backups/fci-hostinger/deploys/<date>/`.
+- Le déploiement refuse un arbre git non commité (sauf `--allow-dirty`).
+
 ## Hors périmètre
 
-Pas de push, merge, déploiement, secret, ni modification DNS/MX/WordPress depuis ce worktree.
+Pas de modification DNS/MX/WordPress depuis ce dépôt.
