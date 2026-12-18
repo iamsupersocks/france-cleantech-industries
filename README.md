@@ -1,6 +1,31 @@
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/supersocks/dark.svg">
+  <img src=".github/supersocks/light.svg" alt="Éolienne dessinée en caractères ASCII" width="420">
+</picture>
+
 # France Cleantech Industries
 
+**Prévisualiser le site, mettre à jour une fiche et vérifier les liens avant publication.**
+
 Préversion statique du site public de [France Cleantech Industries](https://www.france-cleantech-industries.com/), destinée à GitHub Pages.
+
+<p>
+  <a href="#commandes"><img src="https://img.shields.io/badge/Node-20%2B-297252?style=flat-square" alt="Node: 20+"></a>
+  <a href="#publication-github-pages"><img src="https://img.shields.io/badge/Site-GitHub%20Pages-546378?style=flat-square" alt="Site: GitHub Pages"></a>
+</p>
+
+<p><strong><a href="#commandes">Lancer le site en local →</a></strong></p>
+
+<p>
+  <a href="#éditer-le-contenu">Éditer le contenu</a> ·
+  <a href="#urls-conservées">URLs conservées</a> ·
+  <a href="#import-wordpress">Import WordPress</a> ·
+  <a href="#publication-github-pages">Publication</a>
+</p>
+
+</div>
 
 Le contenu éditorial est versionné dans Git (`src/content/`). Aucun backend n'est introduit : le contact passe par `mailto:`. La newsletter WordPress repose sur une liste Mailchimp interne Divi, sans endpoint public direct vérifiable ; le site propose donc un appel à écrire, sans formulaire trompeur.
 
